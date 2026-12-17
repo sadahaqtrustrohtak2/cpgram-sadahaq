@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CPGRAMS - View Grievance Status</title>
+  <link rel="shortcut icon" href="/Images/favicon.ico" type="image/x-icon">
+  <link rel="stylesheet" href="/css/cpgrams.css">
+</head>
+<body>
+
+  <!-- RUNNING DISCLAIMER TICKER -->
+  <div class="disclaimer-ticker-bar" id="disclaimerTickerBar">
+    <div class="disclaimer-badge">
+      <span>📢</span>
+      <span data-hin="एआई जन सहायता मंच" data-eng="AI CITIZEN ASSISTANCE">एआई जन सहायता मंच</span>
+    </div>
+    <div class="ticker-marquee-wrap">
+      <div class="ticker-marquee-text" id="disclaimerTickerText"
+           data-hin="अस्वीकरण: यह कोई आधिकारिक सरकारी पोर्टल नहीं है। यह गैर-आईटी नागरिकों की सहायता के लिए एआई-सक्षम निःशुल्क पोर्टल है, जहाँ वे केवल हिंदी में बोलकर अपनी पीड़ा, समस्याएं और मुद्दे बता सकते हैं ताकि हमारा एआई सहायक उनकी शिकायत को केंद्र सरकार अथवा राज्य/केंद्र शासित प्रदेश के संबंधित विभाग में प्रस्तुत करने में सहायता कर सके। हम कोई शुल्क नहीं लेते हैं, यह भारत के सभी नागरिकों के लिए शत-प्रतिशत निःशुल्क है।"
+           data-eng="Disclaimer: This is not an official government portal. This is an AI-enabled portal to help non-IT savvy citizens just by speaking in Hindi their pain, problems, and issues so that this AI agent can help citizens submit their grievances to the respective department of Central Government or State/UT. We do not charge any fee, this is 100% free for all citizens of India.">
+        अस्वीकरण: यह कोई आधिकारिक सरकारी पोर्टल नहीं है। यह गैर-आईटी नागरिकों की सहायता के लिए एआई-सक्षम निःशुल्क पोर्टल है, जहाँ वे केवल हिंदी में बोलकर अपनी पीड़ा, समस्याएं और मुद्दे बता सकते हैं ताकि हमारा एआई सहायक उनकी शिकायत को केंद्र सरकार अथवा राज्य/केंद्र शासित प्रदेश के संबंधित विभाग में प्रस्तुत करने में सहायता कर सके। हम कोई शुल्क नहीं लेते हैं, यह भारत के सभी नागरिकों के लिए शत-प्रतिशत निःशुल्क है।
+      </div>
+    </div>
+  </div>
+
+  <!-- TOP GOVT BAR -->
+  <div class="top-gov-bar">
+    <div class="left-text">
+      <span>🇮🇳 भारत सरकार | Government of India</span>
+      <span>•</span>
+      <span data-hin="कार्मिक, लोक शिकायत और पेंशन मंत्रालय" data-eng="Ministry of Personnel, Public Grievances & Pensions">
+        कार्मिक, लोक शिकायत और पेंशन मंत्रालय
+      </span>
+    </div>
+    <div class="right-actions">
+      <button class="lang-btn" id="langToggleBtn">English</button>
+    </div>
+  </div>
+
+  <!-- MAIN HEADER -->
+  <header class="main-header">
+    <div class="header-brand">
+      <a href="/" style="display: flex; align-items: center; gap: 14px;">
+        <img src="/Images/iconHome/logo.png" alt="Emblem" class="gov-logo" onerror="this.src='/Content/loginAssets/img/logo.png'">
+        <div class="brand-text">
+          <h1>CPGRAMS <span class="ai-pill">AI ENABLED</span></h1>
+          <p data-hin="लोक शिकायत स्थिति ट्रैकर" data-eng="Public Grievance Status Tracker">
+            लोक शिकायत स्थिति ट्रैकर
+          </p>
+        </div>
+      </a>
+    </div>
+    <div class="header-actions">
+      <a href="/Signin" class="btn-header btn-gold">
+        <span>🔐</span>
+        <span data-hin="साइन इन करें" data-eng="Sign In">साइन इन करें</span>
+      </a>
+    </div>
+  </header>
+
+  <!-- NAVBAR -->
+  <nav class="nav-bar">
+    <a href="/" class="nav-item" data-hin="मुख्य पृष्ठ" data-eng="Home">मुख्य पृष्ठ</a>
+    <a href="/desk" class="nav-item" data-hin="डैशबोर्ड" data-eng="Dashboard">डैशबोर्ड</a>
+    <a href="/flow" class="nav-item" data-hin="चित्रात्मक यूएक्स प्रवाह" data-eng="Pictorial UX Flow">चित्रात्मक यूएक्स प्रवाह</a>
+    <a href="/Status" class="nav-item active" data-hin="स्थिति जांचें" data-eng="View Status">स्थिति जांचें</a>
+    <a href="/Home/Faq" class="nav-item" data-hin="अक्सर पूछे जाने वाले प्रश्न" data-eng="FAQs">अक्सर पूछे जाने वाले प्रश्न</a>
+    <a href="/Home/ContactUs" class="nav-item" data-hin="संपर्क करें" data-eng="Contact Us">संपर्क करें</a>
+  </nav>
+
+  <!-- STATUS CONTENT -->
+  <main class="page-container" style="max-width: 780px;">
+    <div class="card-panel">
+      <h2 class="card-title">
+        <span data-hin="लोक शिकायत अथवा अपील की स्थिति जांचें" data-eng="View Grievance / Appeal Status">लोक शिकायत अथवा अपील की स्थिति जांचें</span>
+        <span>🔍</span>
+      </h2>
+
+      <div id="trackAlert" style="display: none; background: #FFF2E8; border: 1.5px solid var(--terracotta); border-radius: 6px; padding: 12px 16px; color: var(--terracotta); font-size: 13px; font-weight: 600; margin-bottom: 20px;"></div>
+
+      <form id="trackForm" onsubmit="handleTrack(event)">
+        <div class="form-grid">
+          
+          <div class="form-group full-width">
+            <label class="form-label" data-hin="पंजीकरण संख्या" data-eng="Registration Number">
+              पंजीकरण संख्या
+            </label>
+            <input type="text" id="trackRegNo" class="form-control" required
+                   placeholder="उदाहरण: DARPG/E/2026/00001"
+                   value="DARPG/E/2026/00001"
+                   data-hin="पंजीकरण संख्या दर्ज करें"
+                   data-eng="Enter Registration Number">
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" data-hin="पंजीकृत मोबाइल अथवा ईमेल" data-eng="Registered Mobile / Email (Optional)">
+              पंजीकृत मोबाइल अथवा ईमेल
+            </label>
+            <input type="text" id="trackContact" class="form-control"
+                   placeholder="मोबाइल नंबर अथवा ईमेल"
+                   data-hin="मोबाइल नंबर अथवा ईमेल"
+                   data-eng="Mobile Number or Email">
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" data-hin="सुरक्षा कोड" data-eng="Security Code">
+              सुरक्षा कोड
+            </label>
+            <div style="display: flex; gap: 8px; align-items: center; margin-bottom: 6px;">
+              <div id="captchaSvgContainer" style="height: 42px; border: 1.5px solid var(--gold-dark); border-radius: 6px; overflow: hidden; background: var(--bg-card); display: flex; align-items: center;"></div>
+              <button type="button" onclick="loadCaptcha()" class="btn-header btn-outline" style="padding: 8px 12px;">🔄</button>
+            </div>
+            <input type="text" id="trackCaptcha" class="form-control" required maxlength="6"
+                   placeholder="सुरक्षा कोड"
+                   data-hin="सुरक्षा कोड दर्ज करें"
+                   data-eng="Enter Security Code">
+          </div>
+
+        </div>
+
+        <button type="submit" id="trackBtn" class="btn-header btn-gold" style="width: 100%; justify-content: center; padding: 12px; margin-top: 20px; font-size: 15px;">
+          <span data-hin="स्थिति देखें" data-eng="View Status">स्थिति देखें</span>
+        </button>
+      </form>
+    </div>
+
+    <!-- TRACK RESULT CARD -->
+    <div id="resultCard" class="card-panel" style="display: none;">
+      <h3 class="card-title">
+        <span id="resRegHeader">शिकायत विवरण</span>
+        <span class="badge badge-scrutiny" id="resBadge">संवीक्षाधीन</span>
+      </h3>
+
+      <div style="background: var(--bg-cream-dark); padding: 18px; border-radius: 8px; margin-bottom: 24px; border-left: 4px solid var(--gold);">
+        <p style="margin-bottom: 8px;">
+          <strong><span data-hin="संबंधित विभाग:" data-eng="Department:">संबंधित विभाग:</span></strong>
+          <span id="resDept"></span>
+        </p>
+        <p style="margin-bottom: 8px;">
+          <strong><span data-hin="विषय:" data-eng="Subject:">विषय:</span></strong>
+          <span id="resSubject"></span>
+        </p>
+        <p style="margin-bottom: 8px;">
+          <strong><span data-hin="पंजीकरण तिथि:" data-eng="Receipt Date:">पंजीकरण तिथि:</span></strong>
+          <span id="resDate"></span>
+        </p>
+        <p>
+          <strong><span data-hin="लोक शिकायत नोडल अधिकारी:" data-eng="Nodal Grievance Officer:">लोक शिकायत नोडल अधिकारी:</span></strong>
+          <span id="resOfficer"></span>
+        </p>
+      </div>
+
+      <h4 style="color: var(--brown-dark); margin-bottom: 12px;" data-hin="विस्तृत कार्यवाही इतिहास" data-eng="Detailed Action History">
+        विस्तृत कार्यवाही इतिहास
+      </h4>
+      <ul class="timeline-list" id="resTimeline"></ul>
+    </div>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="main-footer">
+    <div class="footer-bottom">
+      <span>© 2026 CPGRAMS • cpgrams.sadahaq.org • All Rights Reserved</span>
+    </div>
+  </footer>
+
+  <script src="/js/cpgrams.js"></script>
+  <script>
+    let currentCaptchaSession = '';
+
+    async function loadCaptcha() {
+      try {
+        const res = await fetch('/api/captcha');
+        const data = await res.json();
+        currentCaptchaSession = data.sessionId;
+        document.getElementById('captchaSvgContainer').innerHTML = data.captchaSvg;
+      } catch (e) {}
+    }
+
+    async function handleTrack(e) {
+      e.preventDefault();
+      const alertBox = document.getElementById('trackAlert');
+      const resCard = document.getElementById('resultCard');
+      alertBox.style.display = 'none';
+      resCard.style.display = 'none';
+
+      const regNo = document.getElementById('trackRegNo').value.trim();
+      if (!regNo) return;
+
+      const btn = document.getElementById('trackBtn');
+      btn.disabled = true;
+
+      try {
+        const res = await fetch('/api/grievances/track/' + encodeURIComponent(regNo));
+        const data = await res.json();
+
+        if (res.ok && data.success && data.grievance) {
+          const g = data.grievance;
+          document.getElementById('resRegHeader').innerText = (CPGRAMS.currentLang === 'hin' ? 'पंजीकरण संख्या: ' : 'Registration No: ') + g.registration_no;
+          document.getElementById('resDept').innerText = CPGRAMS.currentLang === 'hin' ? g.dept_name_hin : g.dept_name_eng;
+          document.getElementById('resSubject').innerText = CPGRAMS.currentLang === 'hin' ? g.subject_hin : g.subject_eng;
+          document.getElementById('resDate').innerText = g.created_at;
+          document.getElementById('resOfficer').innerText = g.nodal_officer_name + ' (' + g.nodal_officer_designation + ')';
+
+          const stageText = CPGRAMS.currentLang === 'hin' ? g.current_stage_hin : g.current_stage_eng;
+          document.getElementById('resBadge').innerText = stageText;
+
+          const timeUl = document.getElementById('resTimeline');
+          timeUl.innerHTML = '';
+          g.timeline.forEach(t => {
+            const li = document.createElement('li');
+            li.className = 'timeline-item done';
+            li.innerHTML = `
+              <div class="timeline-title">${CPGRAMS.currentLang === 'hin' ? t.stage_hin : t.stage_eng}</div>
+              <div class="timeline-desc">${CPGRAMS.currentLang === 'hin' ? t.remarks_hin : t.remarks_eng}</div>
+              <div class="timeline-meta">${t.action_date} • ${t.action_by}</div>
+            `;
+            timeUl.appendChild(li);
+          });
+
+          resCard.style.display = 'block';
+          resCard.scrollIntoView({ behavior: 'smooth' });
+        } else {
+          alertBox.innerText = data.detail || (CPGRAMS.currentLang === 'hin' ? 'शिकायत नहीं मिली।' : 'Grievance not found.');
+          alertBox.style.display = 'block';
+          loadCaptcha();
+        }
+      } catch (err) {
+        alertBox.innerText = CPGRAMS.currentLang === 'hin' ? 'सर्वर त्रुटि।' : 'Server Error.';
+        alertBox.style.display = 'block';
+      } finally {
+        btn.disabled = false;
+      }
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      loadCaptcha();
+      const params = new URLSearchParams(window.location.search);
+      const qReg = params.get('regNo');
+      if (qReg) {
+        document.getElementById('trackRegNo').value = qReg;
+      }
+    });
+  </script>
+</body>
+</html>

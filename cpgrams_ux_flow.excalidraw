@@ -1,0 +1,303 @@
+{
+  "type": "excalidraw",
+  "version": 2,
+  "source": "https://cpgrams.sadahaq.online",
+  "elements": [
+    {
+      "id": "title",
+      "type": "text",
+      "x": 80,
+      "y": 40,
+      "width": 1200,
+      "height": 40,
+      "fontSize": 24,
+      "fontFamily": 1,
+      "text": "CPGRAMS SADAHAQ: CITIZEN END-TO-END UX FLOW (EXCALIDRAW / MIRO FORMAT)",
+      "strokeColor": "#2C1810"
+    },
+    {
+      "id": "step_0",
+      "type": "rectangle",
+      "x": 80,
+      "y": 120,
+      "width": 220,
+      "height": 220,
+      "strokeColor": "#D4AF37",
+      "backgroundColor": "#FFFDF9",
+      "fillStyle": "solid",
+      "strokeWidth": 2,
+      "roundness": {
+        "type": 3
+      },
+      "roughness": 0
+    },
+    {
+      "id": "step_0_txt",
+      "type": "text",
+      "x": 92,
+      "y": 134,
+      "width": 196,
+      "height": 192,
+      "fontSize": 14,
+      "fontFamily": 1,
+      "text": "\u3010 Step 1: Public Landing \u3011\n\nCitizen visits portal\nBilingual toggle (Hin/Eng)\nNational stats: 24L+ Lodged\nNodal Directory & Redress Guide",
+      "textAlign": "center",
+      "verticalAlign": "middle",
+      "strokeColor": "#2C1810"
+    },
+    {
+      "id": "arr_0",
+      "type": "arrow",
+      "x": 300,
+      "y": 230,
+      "width": 40,
+      "height": 0,
+      "points": [
+        [
+          0,
+          0
+        ],
+        [
+          40,
+          0
+        ]
+      ],
+      "strokeColor": "#D4AF37",
+      "strokeWidth": 2
+    },
+    {
+      "id": "step_1",
+      "type": "rectangle",
+      "x": 340,
+      "y": 120,
+      "width": 220,
+      "height": 220,
+      "strokeColor": "#B8941F",
+      "backgroundColor": "#F5EDE0",
+      "fillStyle": "solid",
+      "strokeWidth": 2,
+      "roundness": {
+        "type": 3
+      },
+      "roughness": 0
+    },
+    {
+      "id": "step_1_txt",
+      "type": "text",
+      "x": 352,
+      "y": 134,
+      "width": 196,
+      "height": 192,
+      "fontSize": 14,
+      "fontFamily": 1,
+      "text": "\u3010 Step 2: Sign In / Auth \u3011\n\nSingle Sign-On Form\npresidentitunion@sadahaq.online\nDynamic SVG Captcha\nSHA-256 Salted Hash Check",
+      "textAlign": "center",
+      "verticalAlign": "middle",
+      "strokeColor": "#2C1810"
+    },
+    {
+      "id": "arr_1",
+      "type": "arrow",
+      "x": 560,
+      "y": 230,
+      "width": 40,
+      "height": 0,
+      "points": [
+        [
+          0,
+          0
+        ],
+        [
+          40,
+          0
+        ]
+      ],
+      "strokeColor": "#D4AF37",
+      "strokeWidth": 2
+    },
+    {
+      "id": "step_2",
+      "type": "rectangle",
+      "x": 600,
+      "y": 120,
+      "width": 220,
+      "height": 220,
+      "strokeColor": "#C85A32",
+      "backgroundColor": "#FFFDF9",
+      "fillStyle": "solid",
+      "strokeWidth": 2,
+      "roundness": {
+        "type": 3
+      },
+      "roughness": 0
+    },
+    {
+      "id": "step_2_txt",
+      "type": "text",
+      "x": 612,
+      "y": 134,
+      "width": 196,
+      "height": 192,
+      "fontSize": 14,
+      "fontFamily": 1,
+      "text": "\u3010 Step 3: Citizen Desk \u3011\n\nCitizen Dashboard (/desk)\nDemographic Profile Auto-fill\nKPI Counters (Open/Closed)\nMulti-Tenant Isolated Table",
+      "textAlign": "center",
+      "verticalAlign": "middle",
+      "strokeColor": "#2C1810"
+    },
+    {
+      "id": "arr_2",
+      "type": "arrow",
+      "x": 820,
+      "y": 230,
+      "width": 40,
+      "height": 0,
+      "points": [
+        [
+          0,
+          0
+        ],
+        [
+          40,
+          0
+        ]
+      ],
+      "strokeColor": "#D4AF37",
+      "strokeWidth": 2
+    },
+    {
+      "id": "step_3",
+      "type": "rectangle",
+      "x": 860,
+      "y": 120,
+      "width": 220,
+      "height": 220,
+      "strokeColor": "#C85A32",
+      "backgroundColor": "#FFF2E8",
+      "fillStyle": "solid",
+      "strokeWidth": 2,
+      "roundness": {
+        "type": 3
+      },
+      "roughness": 0
+    },
+    {
+      "id": "step_3_txt",
+      "type": "text",
+      "x": 872,
+      "y": 134,
+      "width": 196,
+      "height": 192,
+      "fontSize": 14,
+      "fontFamily": 1,
+      "text": "\u3010 Step 4: Lodge Grievance \u3011\n\nChoose Ministry/Department\nReal-time char scrub [~!#$^*]\nPDF Document (<= 1 MB)\nInstant ID: DARPG/E/2026/...",
+      "textAlign": "center",
+      "verticalAlign": "middle",
+      "strokeColor": "#2C1810"
+    },
+    {
+      "id": "arr_3",
+      "type": "arrow",
+      "x": 1080,
+      "y": 230,
+      "width": 40,
+      "height": 0,
+      "points": [
+        [
+          0,
+          0
+        ],
+        [
+          40,
+          0
+        ]
+      ],
+      "strokeColor": "#D4AF37",
+      "strokeWidth": 2
+    },
+    {
+      "id": "step_4",
+      "type": "rectangle",
+      "x": 1120,
+      "y": 120,
+      "width": 220,
+      "height": 220,
+      "strokeColor": "#197D09",
+      "backgroundColor": "#E2F0CB",
+      "fillStyle": "solid",
+      "strokeWidth": 2,
+      "roundness": {
+        "type": 3
+      },
+      "roughness": 0
+    },
+    {
+      "id": "step_4_txt",
+      "type": "text",
+      "x": 1132,
+      "y": 134,
+      "width": 196,
+      "height": 192,
+      "fontSize": 14,
+      "fontFamily": 1,
+      "text": "\u3010 Step 5: Tracker & Appeal \u3011\n\nPublic Status Screen (/Status)\nStep-by-step milestones\nNodal Officer accountability\n30-Day First Appeal Trigger",
+      "textAlign": "center",
+      "verticalAlign": "middle",
+      "strokeColor": "#2C1810"
+    },
+    {
+      "id": "arr_4",
+      "type": "arrow",
+      "x": 1340,
+      "y": 230,
+      "width": 40,
+      "height": 0,
+      "points": [
+        [
+          0,
+          0
+        ],
+        [
+          40,
+          0
+        ]
+      ],
+      "strokeColor": "#D4AF37",
+      "strokeWidth": 2
+    },
+    {
+      "id": "step_5",
+      "type": "rectangle",
+      "x": 1380,
+      "y": 120,
+      "width": 220,
+      "height": 220,
+      "strokeColor": "#D4AF37",
+      "backgroundColor": "#FFFDF9",
+      "fillStyle": "solid",
+      "strokeWidth": 2,
+      "roundness": {
+        "type": 3
+      },
+      "roughness": 0
+    },
+    {
+      "id": "step_5_txt",
+      "type": "text",
+      "x": 1392,
+      "y": 134,
+      "width": 196,
+      "height": 192,
+      "fontSize": 14,
+      "fontFamily": 1,
+      "text": "\u3010 Step 6: Saathi AI Agent \u3011\n\nFloating Voice/Text Widget\nWeb Speech Synthesis & Rec\nPostgreSQL Status Querying\nPure Hindi & English NLP",
+      "textAlign": "center",
+      "verticalAlign": "middle",
+      "strokeColor": "#2C1810"
+    }
+  ],
+  "appState": {
+    "viewBackgroundColor": "#FFF8F0",
+    "gridSize": 20
+  }
+}

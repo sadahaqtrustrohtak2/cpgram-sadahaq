@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CPGRAMS - Centralised Public Grievance Redress And Monitoring System</title>
+  <link rel="shortcut icon" href="/Images/favicon.ico" type="image/x-icon">
+  <link rel="stylesheet" href="/css/cpgrams.css">
+</head>
+<body>
+
+  <!-- RUNNING DISCLAIMER TICKER -->
+  <div class="disclaimer-ticker-bar" id="disclaimerTickerBar">
+    <div class="disclaimer-badge">
+      <span>📢</span>
+      <span data-hin="एआई जन सहायता मंच" data-eng="AI CITIZEN ASSISTANCE">एआई जन सहायता मंच</span>
+    </div>
+    <div class="ticker-marquee-wrap">
+      <div class="ticker-marquee-text" id="disclaimerTickerText"
+           data-hin="अस्वीकरण: यह कोई आधिकारिक सरकारी पोर्टल नहीं है। यह गैर-आईटी नागरिकों की सहायता के लिए एआई-सक्षम निःशुल्क पोर्टल है, जहाँ वे केवल हिंदी में बोलकर अपनी पीड़ा, समस्याएं और मुद्दे बता सकते हैं ताकि हमारा एआई सहायक उनकी शिकायत को केंद्र सरकार अथवा राज्य/केंद्र शासित प्रदेश के संबंधित विभाग में प्रस्तुत करने में सहायता कर सके। हम कोई शुल्क नहीं लेते हैं, यह भारत के सभी नागरिकों के लिए शत-प्रतिशत निःशुल्क है।"
+           data-eng="Disclaimer: This is not an official government portal. This is an AI-enabled portal to help non-IT savvy citizens just by speaking in Hindi their pain, problems, and issues so that this AI agent can help citizens submit their grievances to the respective department of Central Government or State/UT. We do not charge any fee, this is 100% free for all citizens of India.">
+        अस्वीकरण: यह कोई आधिकारिक सरकारी पोर्टल नहीं है। यह गैर-आईटी नागरिकों की सहायता के लिए एआई-सक्षम निःशुल्क पोर्टल है, जहाँ वे केवल हिंदी में बोलकर अपनी पीड़ा, समस्याएं और मुद्दे बता सकते हैं ताकि हमारा एआई सहायक उनकी शिकायत को केंद्र सरकार अथवा राज्य/केंद्र शासित प्रदेश के संबंधित विभाग में प्रस्तुत करने में सहायता कर सके। हम कोई शुल्क नहीं लेते हैं, यह भारत के सभी नागरिकों के लिए शत-प्रतिशत निःशुल्क है।
+      </div>
+    </div>
+  </div>
+
+  <!-- TOP GOVT BAR -->
+  <div class="top-gov-bar">
+    <div class="left-text">
+      <span>🇮🇳 भारत सरकार | Government of India</span>
+      <span>•</span>
+      <span data-hin="कार्मिक, लोक शिकायत और पेंशन मंत्रालय" data-eng="Ministry of Personnel, Public Grievances & Pensions">
+        कार्मिक, लोक शिकायत और पेंशन मंत्रालय
+      </span>
+    </div>
+    <div class="right-actions">
+      <button class="lang-btn" id="langToggleBtn">English</button>
+    </div>
+  </div>
+
+  <!-- MAIN HEADER -->
+  <header class="main-header">
+    <div class="header-brand">
+      <img src="/Images/iconHome/logo.png" alt="Emblem" class="gov-logo" onerror="this.src='/Content/loginAssets/img/logo.png'">
+      <div class="brand-text">
+        <h1>CPGRAMS <span class="ai-pill">AI ENABLED</span></h1>
+        <p data-hin="केंद्रीकृत लोक शिकायत निवारण और निगरानी प्रणाली" data-eng="Centralised Public Grievance Redress And Monitoring System">
+          केंद्रीकृत लोक शिकायत निवारण और निगरानी प्रणाली
+        </p>
+        <p style="font-size: 11px; color: var(--gold-dark);" data-hin="प्रशासनिक सुधार और लोक शिकायत विभाग" data-eng="Department of Administrative Reforms & Public Grievances (DARPG)">
+          प्रशासनिक सुधार और लोक शिकायत विभाग
+        </p>
+      </div>
+    </div>
+    <div class="header-actions" id="headerAuthBox">
+      <a href="/Signin" class="btn-header btn-gold">
+        <span>🔐</span>
+        <span data-hin="साइन इन करें" data-eng="Sign In">साइन इन करें</span>
+      </a>
+      <a href="/Registration" class="btn-header btn-outline">
+        <span>📝</span>
+        <span data-hin="नया पंजीकरण" data-eng="Sign Up / Register">नया पंजीकरण</span>
+      </a>
+    </div>
+  </header>
+
+  <!-- NAVBAR -->
+  <nav class="nav-bar">
+    <a href="/" class="nav-item active" data-hin="मुख्य पृष्ठ" data-eng="Home">मुख्य पृष्ठ</a>
+    <a href="/flow" class="nav-item" data-hin="चित्रात्मक यूएक्स प्रवाह" data-eng="Pictorial UX Flow">चित्रात्मक यूएक्स प्रवाह</a>
+    <a href="/Home/AboutUs" class="nav-item" data-hin="हमारे बारे में" data-eng="About Us">हमारे बारे में</a>
+    <a href="/desk" class="nav-item" data-hin="लोक शिकायत दर्ज करें" data-eng="Lodge Public Grievance">लोक शिकायत दर्ज करें</a>
+    <a href="/Status" class="nav-item" data-hin="स्थिति देखें" data-eng="View Status">स्थिति देखें</a>
+    <a href="/Appeal/Status" class="nav-item" data-hin="अपील की स्थिति" data-eng="Appeal Status">अपील की स्थिति</a>
+    <a href="/Home/Faq" class="nav-item" data-hin="अक्सर पूछे जाने वाले प्रश्न" data-eng="FAQs">अक्सर पूछे जाने वाले प्रश्न</a>
+    <a href="/Home/ContactUs" class="nav-item" data-hin="संपर्क करें" data-eng="Contact Us">संपर्क करें</a>
+  </nav>
+
+  <!-- MAIN CONTAINER -->
+  <main class="page-container">
+
+    <!-- HERO SECTION (VIBRANT & VOICE-FIRST) -->
+    <div class="hero-box">
+      <div>
+        <div style="display: inline-block; background: var(--grad-terra); color: #FFFDF9; font-size: 11px; font-weight: 800; padding: 4px 12px; border-radius: 20px; margin-bottom: 12px; box-shadow: 0 2px 8px rgba(200, 90, 50, 0.3);">
+          ⚡ १००% निःशुल्क एआई नागरिक सेवा • 100% FREE AI ASSISTANCE
+        </div>
+        <h2 data-hin="नागरिक केंद्रित त्वरित लोक शिकायत निवारण" data-eng="Citizen-Centric Public Grievance Redressal">
+          नागरिक केंद्रित त्वरित लोक शिकायत निवारण
+        </h2>
+        <p data-hin="गैर-आईटी नागरिकों के लिए विशेष रूप से निर्मित! केवल हिंदी में बोलकर अपनी पीड़ा, समस्या अथवा मुद्दे बताएं। हमारा एआई साथी आपकी शिकायत को संबंधित केंद्रीय अथवा राज्य विभाग में दर्ज कराने में पूर्ण सहायता करेगा।"
+           data-eng="Specially built for non-IT savvy citizens! Simply speak your pain or issues in Hindi. Our AI Saathi assists you in submitting your grievance to the respective Central or State department.">
+          गैर-आईटी नागरिकों के लिए विशेष रूप से निर्मित! केवल हिंदी में बोलकर अपनी पीड़ा, समस्या अथवा मुद्दे बताएं। हमारा एआई साथी आपकी शिकायत को संबंधित केंद्रीय अथवा राज्य विभाग में दर्ज कराने में पूर्ण सहायता करेगा।
+        </p>
+
+        <!-- VIBRANT VOICE-FIRST CTA -->
+        <div style="display: flex; gap: 14px; flex-wrap: wrap; align-items: center;">
+          <button onclick="CPGRAMS.startVoiceGrievance()" class="btn-voice-hero">
+            <span>🎙️</span>
+            <span data-hin="हिंदी में अपनी पीड़ा बोलें" data-eng="Speak in Hindi (Voice AI)">हिंदी में अपनी पीड़ा बोलें</span>
+          </button>
+          <a href="/desk" class="btn-header btn-gold">
+            <span>✍️</span>
+            <span data-hin="फॉर्म भरकर दर्ज करें" data-eng="Fill Form to Lodge">फॉर्म भरकर दर्ज करें</span>
+          </a>
+          <a href="/Status" class="btn-header btn-outline">
+            <span>🔍</span>
+            <span data-hin="स्थिति ट्रैक करें" data-eng="Track Status">स्थिति ट्रैक करें</span>
+          </a>
+        </div>
+      </div>
+
+      <div class="hero-stats">
+        <div class="stat-card">
+          <div class="num">24,81,209+</div>
+          <div class="label" data-hin="कुल दर्ज शिकायतें" data-eng="Total Grievances Lodged">कुल दर्ज शिकायतें</div>
+        </div>
+        <div class="stat-card">
+          <div class="num">23,98,542+</div>
+          <div class="label" data-hin="कुल निस्तारित शिकायतें" data-eng="Grievances Disposed">कुल निस्तारित शिकायतें</div>
+        </div>
+        <div class="stat-card">
+          <div class="num">18</div>
+          <div class="label" data-hin="औसत निस्तारण समय दिन" data-eng="Avg Disposal Time (Days)">औसत निस्तारण समय दिन</div>
+        </div>
+        <div class="stat-card">
+          <div class="num" style="color: var(--terracotta);">₹0</div>
+          <div class="label" data-hin="शत-प्रतिशत निःशुल्क सेवा" data-eng="100% Free Service">शत-प्रतिशत निःशुल्क सेवा</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- CORE ACTION CARDS -->
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px; margin-bottom: 28px;">
+      
+      <div class="card-panel">
+        <h3 class="card-title">
+          <span data-hin="लोक शिकायत" data-eng="Public Grievance">लोक शिकायत</span>
+          <span>🏛️</span>
+        </h3>
+        <p style="font-size: 13px; color: var(--brown-light); margin-bottom: 16px;"
+           data-hin="केंद्र एवं राज्य सरकार के विभागों से संबंधित किसी भी सेवा में कमी या लापरवाही के विरुद्ध ऑनलाइन शिकायत प्रस्तुत करें।"
+           data-eng="Lodge grievances online regarding deficiencies in service delivery across Central and State government authorities.">
+          केंद्र एवं राज्य सरकार के विभागों से संबंधित किसी भी सेवा में कमी या लापरवाही के विरुद्ध ऑनलाइन शिकायत प्रस्तुत करें।
+        </p>
+        <a href="/desk" class="btn-header btn-gold" style="width: 100%; justify-content: center;">
+          <span data-hin="शिकायत दर्ज करें" data-eng="Lodge Grievance">शिकायत दर्ज करें</span>
+        </a>
+      </div>
+
+      <div class="card-panel">
+        <h3 class="card-title">
+          <span data-hin="स्थिति जांचें" data-eng="View Status">स्थिति जांचें</span>
+          <span>🔎</span>
+        </h3>
+        <p style="font-size: 13px; color: var(--brown-light); margin-bottom: 16px;"
+           data-hin="अपनी पंजीकरण संख्या दर्ज करके नोडल अधिकारी की टिप्पणी और शिकायत की वास्तविक समय स्थिति देखें।"
+           data-eng="Enter your registration number to track real-time grievance movement and nodal officer remarks.">
+          अपनी पंजीकरण संख्या दर्ज करके नोडल अधिकारी की टिप्पणी और शिकायत की वास्तविक समय स्थिति देखें।
+        </p>
+        <a href="/Status" class="btn-header btn-outline" style="width: 100%; justify-content: center;">
+          <span data-hin="स्थिति देखें" data-eng="Check Status">स्थिति देखें</span>
+        </a>
+      </div>
+
+      <div class="card-panel">
+        <h3 class="card-title">
+          <span data-hin="प्रथम अपील" data-eng="First Appeal">प्रथम अपील</span>
+          <span>⚖️</span>
+        </h3>
+        <p style="font-size: 13px; color: var(--brown-light); margin-bottom: 16px;"
+           data-hin="यदि आप समाधान से संतुष्ट नहीं हैं, तो ३० दिनों के भीतर प्रथम अपीलीय प्राधिकारी के समक्ष अपील दायर करें।"
+           data-eng="If unsatisfied with the disposal, lodge an appeal before the First Appellate Authority within 30 days.">
+          यदि आप समाधान से संतुष्ट नहीं हैं, तो ३० दिनों के भीतर प्रथम अपीलीय प्राधिकारी के समक्ष अपील दायर करें।
+        </p>
+        <a href="/desk" class="btn-header btn-terracotta" style="width: 100%; justify-content: center;">
+          <span data-hin="अपील दर्ज करें" data-eng="Lodge Appeal">अपील दर्ज करें</span>
+        </a>
+      </div>
+
+    </div>
+
+    <!-- REDRESS PROCESS STEPS -->
+    <div class="card-panel">
+      <h3 class="card-title">
+        <span data-hin="शिकायत निवारण प्रक्रिया के चरण" data-eng="Grievance Redressal Process Flow">शिकायत निवारण प्रक्रिया के चरण</span>
+        <span>🔄</span>
+      </h3>
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; margin-top: 10px;">
+        <div style="background: var(--bg-cream-dark); padding: 16px; border-radius: 10px; border-left: 4px solid var(--gold);">
+          <strong style="color: var(--brown-dark);">१. पंजीकरण</strong>
+          <p style="font-size: 12px; color: var(--brown-light); margin-top: 6px;"
+             data-hin="नागरिक द्वारा ऑनलाइन शिकायत दर्ज करना तथा पावती संख्या प्राप्त होना।"
+             data-eng="Online lodging by citizen and instant receipt of unique registration number.">
+            नागरिक द्वारा ऑनलाइन शिकायत दर्ज करना तथा पावती संख्या प्राप्त होना।
+          </p>
+        </div>
+        <div style="background: var(--bg-cream-dark); padding: 16px; border-radius: 10px; border-left: 4px solid var(--terracotta);">
+          <strong style="color: var(--brown-dark);">२. संवीक्षा</strong>
+          <p style="font-size: 12px; color: var(--brown-light); margin-top: 6px;"
+             data-hin="नोडल सेल द्वारा शिकायत की जांच एवं संबंधित मंत्रालय या अधिकारी को अग्रेषण।"
+             data-eng="Scrutiny by nodal cell and forwarding to concerned field officer.">
+            नोडल सेल द्वारा शिकायत की जांच एवं संबंधित मंत्रालय या अधिकारी को अग्रेषण।
+          </p>
+        </div>
+        <div style="background: var(--bg-cream-dark); padding: 16px; border-radius: 10px; border-left: 4px solid var(--green);">
+          <strong style="color: var(--brown-dark);">३. जांच एवं निवारण</strong>
+          <p style="font-size: 12px; color: var(--brown-light); margin-top: 6px;"
+             data-hin="तथ्यों की पड़ताल, आवश्यक कार्यवाही तथा नागरिक को विस्तृत आख्या प्रेषित करना।"
+             data-eng="Field investigation, appropriate action taken, and detailed report sent to citizen.">
+            तथ्यों की पड़ताल, आवश्यक कार्यवाही तथा नागरिक को विस्तृत आख्या प्रेषित करना।
+          </p>
+        </div>
+        <div style="background: var(--bg-cream-dark); padding: 16px; border-radius: 10px; border-left: 4px solid var(--gold-dark);">
+          <strong style="color: var(--brown-dark);">४. अपील</strong>
+          <p style="font-size: 12px; color: var(--brown-light); margin-top: 6px;"
+             data-hin="असंतोष की दशा में प्रथम अपीलीय प्राधिकारी द्वारा मामले का पुनर्परीक्षण।"
+             data-eng="In case of dissatisfaction, independent review by First Appellate Authority.">
+            असंतोष की दशा में प्रथम अपीलीय प्राधिकारी द्वारा मामले का पुनर्परीक्षण।
+          </p>
+        </div>
+      </div>
+    </div>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="main-footer">
+    <div class="footer-content">
+      <div class="footer-col">
+        <h4 data-hin="सीपीग्राम्स पोर्टल" data-eng="CPGRAMS Portal">सीपीग्राम्स पोर्टल</h4>
+        <ul>
+          <li><a href="/Home/AboutUs" data-hin="हमारे बारे में" data-eng="About Us">हमारे बारे में</a></li>
+          <li><a href="/Home/ProcessFlow" data-hin="निवारण प्रक्रिया" data-eng="Process Flow">निवारण प्रक्रिया</a></li>
+          <li><a href="/Home/Faq" data-hin="प्रश्नोत्तरी" data-eng="FAQs">प्रश्नोत्तरी</a></li>
+          <li><a href="/Home/ContactUs" data-hin="संपर्क सूत्र" data-eng="Contact Us">संपर्क सूत्र</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4 data-hin="नागरिक सेवाएं" data-eng="Citizen Services">नागरिक सेवाएं</h4>
+        <ul>
+          <li><a href="/desk" data-hin="शिकायत दर्ज करें" data-eng="Lodge Grievance">शिकायत दर्ज करें</a></li>
+          <li><a href="/Status" data-hin="स्थिति जांचें" data-eng="View Status">स्थिति जांचें</a></li>
+          <li><a href="/desk" data-hin="अपील दर्ज करें" data-eng="Lodge Appeal">अपील दर्ज करें</a></li>
+          <li><a href="/Registration" data-hin="नया पंजीकरण" data-eng="New Registration">नया पंजीकरण</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4 data-hin="महत्वपूर्ण नीतियां" data-eng="Important Policies">महत्वपूर्ण नीतियां</h4>
+        <p style="font-size: 12px; line-height: 1.6;" data-hin="यह पोर्टल प्रशासनिक सुधार और लोक शिकायत विभाग, भारत सरकार द्वारा डिजाइन और संचालित है।" data-eng="Designed and maintained by Department of Administrative Reforms and Public Grievances, Government of India.">
+          यह पोर्टल प्रशासनिक सुधार और लोक शिकायत विभाग, भारत सरकार द्वारा डिजाइन और संचालित है।
+        </p>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 CPGRAMS • cpgrams.sadahaq.org • All Rights Reserved</span>
+    </div>
+  </footer>
+
+  <script src="/js/cpgrams.js"></script>
+  <script src="/embed/sadahaq-reels.js" defer></script>
+  <script src="/embed/sadahaq-voice.js" defer></script>
+</body>
+</html>

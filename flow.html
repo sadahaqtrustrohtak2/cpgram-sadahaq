@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title data-hin="सीपीग्राम्स - चित्रात्मक यूएक्स प्रवाह" data-eng="CPGRAMS - End-to-End Pictorial UX Flow">CPGRAMS - End-to-End Pictorial UX Flow Diagram</title>
+  <link rel="shortcut icon" href="/Images/favicon.ico" type="image/x-icon">
+  <link rel="stylesheet" href="/css/cpgrams.css">
+  <style>
+    .ux-canvas {
+      background: var(--bg-card);
+      border: 2px solid var(--border-gold);
+      border-radius: 12px;
+      padding: 28px;
+      box-shadow: var(--shadow-warm);
+      margin-bottom: 24px;
+    }
+    .tools-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+      background: var(--bg-cream-dark);
+      padding: 14px 20px;
+      border-radius: 8px;
+      margin-bottom: 24px;
+      border: 1px solid var(--border-gold);
+    }
+    .step-journey-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+      gap: 22px;
+      margin-top: 20px;
+    }
+    .journey-card {
+      background: var(--bg-card);
+      border: 1.5px solid var(--border-gold);
+      border-radius: 10px;
+      padding: 18px;
+      box-shadow: 0 4px 12px rgba(44, 24, 16, 0.06);
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .journey-card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 8px 20px rgba(44, 24, 16, 0.12);
+      border-color: var(--gold);
+    }
+    .journey-num {
+      display: inline-block;
+      background: var(--terracotta);
+      color: var(--bg-card);
+      font-size: 11px;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 12px;
+      margin-bottom: 8px;
+    }
+    .journey-title {
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--brown-dark);
+      margin-bottom: 6px;
+    }
+    .journey-desc {
+      font-size: 13px;
+      color: var(--brown-light);
+      line-height: 1.5;
+      margin-bottom: 12px;
+    }
+    .thumb-wrap {
+      width: 100%;
+      border-radius: 6px;
+      overflow: hidden;
+      border: 1px solid var(--border-gold);
+      cursor: pointer;
+    }
+    .thumb-wrap img {
+      width: 100%;
+      height: auto;
+      display: block;
+      transition: transform 0.3s;
+    }
+    .thumb-wrap:hover img {
+      transform: scale(1.02);
+    }
+    .lightbox-modal {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(44, 24, 16, 0.85);
+      z-index: 2000;
+      padding: 24px;
+      align-items: center;
+      justify-content: center;
+    }
+    .lightbox-content {
+      max-width: 90vw;
+      max-height: 90vh;
+      border-radius: 8px;
+      border: 2px solid var(--gold);
+      box-shadow: 0 8px 32px rgba(0, 0, 0, 0.5);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- TOP GOVT BAR -->
+  <div class="top-gov-bar">
+    <div class="left-text">
+      <span data-hin="🇮🇳 भारत सरकार" data-eng="🇮🇳 Government of India">🇮🇳 भारत सरकार</span>
+      <span>•</span>
+      <span data-hin="कार्मिक, लोक शिकायत और पेंशन मंत्रालय" data-eng="Ministry of Personnel, Public Grievances & Pensions">
+        कार्मिक, लोक शिकायत और पेंशन मंत्रालय
+      </span>
+    </div>
+    <div class="right-actions">
+      <button class="lang-btn" id="langToggleBtn">English</button>
+    </div>
+  </div>
+
+  <!-- MAIN HEADER -->
+  <header class="main-header">
+    <div class="header-brand">
+      <a href="/" style="display: flex; align-items: center; gap: 14px;">
+        <img src="/Images/iconHome/logo.png" alt="Emblem" class="gov-logo" onerror="this.src='/Content/loginAssets/img/logo.png'">
+        <div class="brand-text">
+          <h1>CPGRAMS</h1>
+          <p data-hin="नागरिक अंत-से-अंत यूएक्स प्रवाह एवं चित्रात्मक दृश्य" data-eng="End-to-End Pictorial UX Journey & Architecture">
+            नागरिक अंत-से-अंत यूएक्स प्रवाह एवं चित्रात्मक दृश्य
+          </p>
+        </div>
+      </a>
+    </div>
+    <div class="header-actions">
+      <a href="/desk" class="btn-header btn-gold">
+        <span>🏛️</span>
+        <span data-hin="नागरिक डैशबोर्ड" data-eng="Citizen Desk">नागरिक डैशबोर्ड</span>
+      </a>
+    </div>
+  </header>
+
+  <!-- NAVBAR -->
+  <nav class="nav-bar">
+    <a href="/" class="nav-item" data-hin="मुख्य पृष्ठ" data-eng="Home">मुख्य पृष्ठ</a>
+    <a href="/flow" class="nav-item active" data-hin="चित्रात्मक यूएक्स प्रवाह" data-eng="Pictorial UX Flow">चित्रात्मक यूएक्स प्रवाह</a>
+    <a href="/desk" class="nav-item" data-hin="डैशबोर्ड" data-eng="Dashboard">डैशबोर्ड</a>
+    <a href="/Status" class="nav-item" data-hin="स्थिति जांचें" data-eng="View Status">स्थिति जांचें</a>
+    <a href="/Home/Faq" class="nav-item" data-hin="अक्सर पूछे जाने वाले प्रश्न" data-eng="FAQs">अक्सर पूछे जाने वाले प्रश्न</a>
+  </nav>
+
+  <!-- CONTENT -->
+  <main class="page-container">
+
+    <!-- TOOLBAR & DOWNLOADS -->
+    <div class="tools-toolbar">
+      <strong style="color: var(--brown-dark);" data-hin="ओपन सोर्स यूएक्स टूल निर्यात:" data-eng="Open-Source UX Tool Exports:">
+        ओपन सोर्स यूएक्स टूल निर्यात:
+      </strong>
+      <a href="/cpgrams_ux_flow.drawio" download class="btn-header btn-gold" style="padding: 6px 14px; font-size: 12px;">
+        <span>📐</span>
+        <span data-hin="डाउनलोड Draw.io (.drawio)" data-eng="Download Draw.io / Diagrams.net (.drawio)">डाउनलोड Draw.io (.drawio)</span>
+      </a>
+      <a href="/cpgrams_ux_flow.excalidraw" download class="btn-header btn-terracotta" style="padding: 6px 14px; font-size: 12px;">
+        <span>✏️</span>
+        <span data-hin="डाउनलोड Excalidraw (.excalidraw)" data-eng="Download Excalidraw / Miro (.excalidraw)">डाउनलोड Excalidraw (.excalidraw)</span>
+      </a>
+      <a href="/images/flow/cpgrams_e2e_pictorial_flow.png" target="_blank" class="btn-header btn-outline" style="padding: 6px 14px; font-size: 12px;">
+        <span>🖼️</span>
+        <span data-hin="पूर्ण चित्र खोलें" data-eng="Open Full Infographic">पूर्ण चित्र खोलें</span>
+      </a>
+    </div>
+
+    <!-- MASTER INFOGRAPHIC VIEW -->
+    <div class="ux-canvas">
+      <h2 class="card-title">
+        <span data-hin="संपूर्ण चित्रात्मक नेविगेशन इन्फोग्राफिक" data-eng="Consolidated Pictorial Navigation Infographic">संपूर्ण चित्रात्मक नेविगेशन इन्फोग्राफिक</span>
+        <span>🗺️</span>
+      </h2>
+      <p style="font-size: 13px; color: var(--brown-light); margin-bottom: 16px;"
+         data-hin="नीचे दिए गए चित्र पर क्लिक करके उच्च रिज़ॉल्यूशन में पूर्ण स्क्रीन देखें।"
+         data-eng="Click on the image below to view the master infographic in full resolution.">
+        नीचे दिए गए चित्र पर क्लिक करके उच्च रिज़ॉल्यूशन में पूर्ण स्क्रीन देखें।
+      </p>
+      <div class="thumb-wrap" onclick="openLightbox('/images/flow/cpgrams_e2e_pictorial_flow.png')">
+        <img src="/images/flow/cpgrams_e2e_pictorial_flow.png" alt="Master Flow Infographic">
+      </div>
+    </div>
+
+    <!-- STEP BY STEP JOURNEY CARDS -->
+    <div class="card-panel">
+      <h3 class="card-title">
+        <span data-hin="चरण-दर-चरण नागरिक प्रवाह कार्ड" data-eng="Step-by-Step Citizen Journey Cards">चरण-दर-चरण नागरिक प्रवाह कार्ड</span>
+        <span>📱</span>
+      </h3>
+
+      <div class="step-journey-grid">
+
+        <!-- STEP 1 -->
+        <div class="journey-card">
+          <span class="journey-num" data-hin="चरण १ • प्रवेश" data-eng="Step 1 • Entry">चरण १ • प्रवेश</span>
+          <div class="journey-title" data-hin="मुख्य पोर्टल अवलोकन" data-eng="Public Portal Landing">मुख्य पोर्टल अवलोकन</div>
+          <div class="journey-desc" data-hin="नागरिक पोर्टल पर भाषा बदलते हैं (हिंदी/अंग्रेजी), राष्ट्रीय आंकड़े देखते हैं और दिशानिर्देश पढ़ते हैं।" data-eng="Citizens access portal, toggle pure Hindi/English, view national statistics and nodal directory.">
+            नागरिक पोर्टल पर भाषा बदलते हैं (हिंदी/अंग्रेजी), राष्ट्रीय आंकड़े देखते हैं और दिशानिर्देश पढ़ते हैं।
+          </div>
+          <div class="thumb-wrap" onclick="openLightbox('/images/flow/page_cpgrams_home.png')">
+            <img src="/images/flow/page_cpgrams_home.png" alt="Step 1">
+          </div>
+        </div>
+
+        <!-- STEP 2 -->
+        <div class="journey-card">
+          <span class="journey-num" data-hin="चरण २ • प्रमाणीकरण" data-eng="Step 2 • Authentication">चरण २ • प्रमाणीकरण</span>
+          <div class="journey-title" data-hin="नागरिक साइन इन एवं सुरक्षा कोड" data-eng="Single Sign-On & Captcha">नागरिक साइन इन एवं सुरक्षा कोड</div>
+          <div class="journey-desc" data-hin="उपयोगकर्ता नाम, पासवर्ड और गतिशील सुरक्षा कोड के साथ सुरक्षित रूप से लॉगिन करते हैं।" data-eng="Login using email/mobile (presidentitunion@sadahaq.org) and dynamic server captcha.">
+            उपयोगकर्ता नाम, पासवर्ड और गतिशील सुरक्षा कोड के साथ सुरक्षित रूप से लॉगिन करते हैं।
+          </div>
+          <div class="thumb-wrap" onclick="openLightbox('/images/flow/page_cpgrams_signin.png')">
+            <img src="/images/flow/page_cpgrams_signin.png" alt="Step 2">
+          </div>
+        </div>
+
+        <!-- STEP 3 -->
+        <div class="journey-card">
+          <span class="journey-num" data-hin="चरण ३ • नागरिक डेस्क" data-eng="Step 3 • Citizen Desk">चरण ३ • नागरिक डेस्क</span>
+          <div class="journey-title" data-hin="नागरिक शिकायत डेस्क" data-eng="Citizen Command Center">नागरिक शिकायत डेस्क</div>
+          <div class="journey-desc" data-hin="व्यक्तिगत विवरण, सक्रिय स्थिति काउंटर और अलग-अलग नागरिक डेटाबेस तालिका देखते हैं।" data-eng="Multi-tenant isolated dashboard showing demographic details and active complaint metrics.">
+            व्यक्तिगत विवरण, सक्रिय स्थिति काउंटर और अलग-अलग नागरिक डेटाबेस तालिका देखते हैं।
+          </div>
+          <div class="thumb-wrap" onclick="openLightbox('/images/flow/page_cpgrams_desk.png')">
+            <img src="/images/flow/page_cpgrams_desk.png" alt="Step 3">
+          </div>
+        </div>
+
+        <!-- STEP 4 -->
+        <div class="journey-card">
+          <span class="journey-num" data-hin="चरण ४ • पंजीकरण" data-eng="Step 4 • Registration">चरण ४ • पंजीकरण</span>
+          <div class="journey-title" data-hin="लोक शिकायत प्रपत्र" data-eng="Lodge Public Grievance">लोक शिकायत प्रपत्र</div>
+          <div class="journey-desc" data-hin="मंत्रालय चयन, विशेष वर्ण जांच, १ एमबी तक पीडीएफ सत्यापन और तत्काल पंजीकरण संख्या।" data-eng="Department selection, real-time character sanitizer, PDF upload and instant registration ID.">
+            मंत्रालय चयन, विशेष वर्ण जांच, १ एमबी तक पीडीएफ सत्यापन और तत्काल पंजीकरण संख्या।
+          </div>
+          <div class="thumb-wrap" onclick="openLightbox('/images/flow/page_cpgrams_lodge.png')">
+            <img src="/images/flow/page_cpgrams_lodge.png" alt="Step 4">
+          </div>
+        </div>
+
+        <!-- STEP 5 -->
+        <div class="journey-card">
+          <span class="journey-num" data-hin="चरण ५ • अनुसरण" data-eng="Step 5 • Tracking">चरण ५ • अनुसरण</span>
+          <div class="journey-title" data-hin="वास्तविक समय स्थिति एवं अपील" data-eng="Real-time Status & Appeal">वास्तविक समय स्थिति एवं अपील</div>
+          <div class="journey-desc" data-hin="नोडल अधिकारी की टिप्पणी, कार्यवाही इतिहास और ३० दिनों के भीतर प्रथम अपील की सुविधा।" data-eng="Inspect step-by-step milestones, officer remarks, and exercise 30-day First Appeal rights.">
+            नोडल अधिकारी की टिप्पणी, कार्यवाही इतिहास और ३० दिनों के भीतर प्रथम अपील की सुविधा।
+          </div>
+          <div class="thumb-wrap" onclick="openLightbox('/images/flow/page_cpgrams_status.png')">
+            <img src="/images/flow/page_cpgrams_status.png" alt="Step 5">
+          </div>
+        </div>
+
+        <!-- STEP 6 -->
+        <div class="journey-card">
+          <span class="journey-num" data-hin="चरण ६ • साथी सहायक" data-eng="Step 6 • Saathi AI">चरण ६ • साथी सहायक</span>
+          <div class="journey-title" data-hin="साथी सहायक आवाज़ एवं टेक्स्ट" data-eng="Saathi AI Voice & Text">साथी सहायक आवाज़ एवं टेक्स्ट</div>
+          <div class="journey-desc" data-hin="आवाज़ पहचान और वाक् संश्लेषण द्वारा २४ घंटे स्थिति जांच और विभागीय मार्गदर्शन।" data-eng="24x7 voice recognition and speech synthesis in pure Hindi and English for instant status lookups.">
+            आवाज़ पहचान और वाक् संश्लेषण द्वारा २४ घंटे स्थिति जांच और विभागीय मार्गदर्शन।
+          </div>
+          <div class="thumb-wrap" onclick="openLightbox('/images/flow/page_cpgrams_saathi.png')">
+            <img src="/images/flow/page_cpgrams_saathi.png" alt="Step 6">
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+  </main>
+
+  <!-- LIGHTBOX MODAL -->
+  <div id="lightboxModal" class="lightbox-modal" onclick="closeLightbox()">
+    <img id="lightboxImg" class="lightbox-content" src="" alt="Enlarged View">
+  </div>
+
+  <!-- FOOTER -->
+  <footer class="main-footer">
+    <div class="footer-bottom">
+      <span data-hin="© २०२६ सीपीग्राम्स • cpgrams.sadahaq.org • सर्वाधिकार सुरक्षित" data-eng="© 2026 CPGRAMS • cpgrams.sadahaq.org • All Rights Reserved">© २०२६ सीपीग्राम्स • cpgrams.sadahaq.org • सर्वाधिकार सुरक्षित</span>
+    </div>
+  </footer>
+
+  <script src="/js/cpgrams.js"></script>
+  <script>
+    function openLightbox(src) {
+      document.getElementById('lightboxImg').src = src;
+      document.getElementById('lightboxModal').style.display = 'flex';
+    }
+    function closeLightbox() {
+      document.getElementById('lightboxModal').style.display = 'none';
+    }
+  </script>
+</body>
+</html>

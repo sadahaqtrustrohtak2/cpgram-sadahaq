@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CPGRAMS - Registration</title>
+  <link rel="shortcut icon" href="/Images/favicon.ico" type="image/x-icon">
+  <link rel="stylesheet" href="/css/cpgrams.css">
+</head>
+<body>
+
+  <!-- RUNNING DISCLAIMER TICKER -->
+  <div class="disclaimer-ticker-bar" id="disclaimerTickerBar">
+    <div class="disclaimer-badge">
+      <span>📢</span>
+      <span data-hin="एआई जन सहायता मंच" data-eng="AI CITIZEN ASSISTANCE">एआई जन सहायता मंच</span>
+    </div>
+    <div class="ticker-marquee-wrap">
+      <div class="ticker-marquee-text" id="disclaimerTickerText"
+           data-hin="अस्वीकरण: यह कोई आधिकारिक सरकारी पोर्टल नहीं है। यह गैर-आईटी नागरिकों की सहायता के लिए एआई-सक्षम निःशुल्क पोर्टल है, जहाँ वे केवल हिंदी में बोलकर अपनी पीड़ा, समस्याएं और मुद्दे बता सकते हैं ताकि हमारा एआई सहायक उनकी शिकायत को केंद्र सरकार अथवा राज्य/केंद्र शासित प्रदेश के संबंधित विभाग में प्रस्तुत करने में सहायता कर सके। हम कोई शुल्क नहीं लेते हैं, यह भारत के सभी नागरिकों के लिए शत-प्रतिशत निःशुल्क है।"
+           data-eng="Disclaimer: This is not an official government portal. This is an AI-enabled portal to help non-IT savvy citizens just by speaking in Hindi their pain, problems, and issues so that this AI agent can help citizens submit their grievances to the respective department of Central Government or State/UT. We do not charge any fee, this is 100% free for all citizens of India.">
+        अस्वीकरण: यह कोई आधिकारिक सरकारी पोर्टल नहीं है। यह गैर-आईटी नागरिकों की सहायता के लिए एआई-सक्षम निःशुल्क पोर्टल है, जहाँ वे केवल हिंदी में बोलकर अपनी पीड़ा, समस्याएं और मुद्दे बता सकते हैं ताकि हमारा एआई सहायक उनकी शिकायत को केंद्र सरकार अथवा राज्य/केंद्र शासित प्रदेश के संबंधित विभाग में प्रस्तुत करने में सहायता कर सके। हम कोई शुल्क नहीं लेते हैं, यह भारत के सभी नागरिकों के लिए शत-प्रतिशत निःशुल्क है।
+      </div>
+    </div>
+  </div>
+
+  <!-- TOP GOVT BAR -->
+  <div class="top-gov-bar">
+    <div class="left-text">
+      <span>🇮🇳 भारत सरकार | Government of India</span>
+      <span>•</span>
+      <span data-hin="कार्मिक, लोक शिकायत और पेंशन मंत्रालय" data-eng="Ministry of Personnel, Public Grievances & Pensions">
+        कार्मिक, लोक शिकायत और पेंशन मंत्रालय
+      </span>
+    </div>
+    <div class="right-actions">
+      <button class="lang-btn" id="langToggleBtn">English</button>
+    </div>
+  </div>
+
+  <!-- MAIN HEADER -->
+  <header class="main-header">
+    <div class="header-brand">
+      <a href="/" style="display: flex; align-items: center; gap: 14px;">
+        <img src="/Images/iconHome/logo.png" alt="Emblem" class="gov-logo" onerror="this.src='/Content/loginAssets/img/logo.png'">
+        <div class="brand-text">
+          <h1>CPGRAMS <span class="ai-pill">AI ENABLED</span></h1>
+          <p data-hin="केंद्रीकृत लोक शिकायत निवारण और निगरानी प्रणाली" data-eng="Centralised Public Grievance Redress And Monitoring System">
+            केंद्रीकृत लोक शिकायत निवारण और निगरानी प्रणाली
+          </p>
+        </div>
+      </a>
+    </div>
+    <div class="header-actions">
+      <a href="/Signin" class="btn-header btn-gold">
+        <span>🔐</span>
+        <span data-hin="साइन इन करें" data-eng="Sign In">साइन इन करें</span>
+      </a>
+    </div>
+  </header>
+
+  <!-- NAVBAR -->
+  <nav class="nav-bar">
+    <a href="/" class="nav-item" data-hin="मुख्य पृष्ठ" data-eng="Home">मुख्य पृष्ठ</a>
+    <a href="/Registration" class="nav-item active" data-hin="नागरिक पंजीकरण" data-eng="Registration">नागरिक पंजीकरण</a>
+    <a href="/Status" class="nav-item" data-hin="स्थिति देखें" data-eng="View Status">स्थिति देखें</a>
+    <a href="/Home/Faq" class="nav-item" data-hin="अक्सर पूछे जाने वाले प्रश्न" data-eng="FAQs">अक्सर पूछे जाने वाले प्रश्न</a>
+    <a href="/Home/ContactUs" class="nav-item" data-hin="संपर्क करें" data-eng="Contact Us">संपर्क करें</a>
+  </nav>
+
+  <!-- REGISTRATION CONTENT -->
+  <main class="page-container" style="max-width: 820px;">
+    <div class="card-panel">
+      <h2 class="card-title">
+        <span data-hin="नागरिक पंजीकरण प्रपत्र" data-eng="Citizen Registration Form">नागरिक पंजीकरण प्रपत्र</span>
+        <span>📝</span>
+      </h2>
+
+      <div id="regAlert" style="display: none; background: #FFF2E8; border: 1.5px solid var(--terracotta); border-radius: 6px; padding: 12px 16px; color: var(--terracotta); font-size: 13px; font-weight: 600; margin-bottom: 20px;"></div>
+
+      <form id="regForm" onsubmit="handleRegister(event)">
+        <div class="form-grid">
+          
+          <div class="form-group full-width">
+            <label class="form-label" data-hin="नागरिक का पूरा नाम" data-eng="Full Name">
+              नागरिक का पूरा नाम
+            </label>
+            <input type="text" id="regName" class="form-control" required
+                   placeholder="पूरा नाम दर्ज करें"
+                   data-hin="पूरा नाम दर्ज करें"
+                   data-eng="Enter Full Name">
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" data-hin="लिंग" data-eng="Gender">
+              लिंग
+            </label>
+            <select id="regSex" class="form-control">
+              <option value="M" data-hin="पुरुष" data-eng="Male">पुरुष</option>
+              <option value="F" data-hin="महिला" data-eng="Female">महिला</option>
+              <option value="O" data-hin="अन्य" data-eng="Other">अन्य</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" data-hin="मोबाइल नंबर १० अंक" data-eng="Mobile Number (10 digits)">
+              मोबाइल नंबर १० अंक
+            </label>
+            <input type="tel" id="regMobile" class="form-control" required pattern="[0-9]{10}" maxlength="10"
+                   placeholder="१० अंकों का मोबाइल नंबर"
+                   data-hin="१० अंकों का मोबाइल नंबर"
+                   data-eng="10 digit mobile number">
+          </div>
+
+          <div class="form-group full-width">
+            <label class="form-label" data-hin="ईमेल पता" data-eng="Email Address">
+              ईमेल पता
+            </label>
+            <input type="email" id="regEmail" class="form-control" required
+                   placeholder="ईमेल आईडी"
+                   data-hin="ईमेल आईडी"
+                   data-eng="Email Address">
+          </div>
+
+          <div class="form-group full-width">
+            <label class="form-label" data-hin="पता पंक्ति १ परिसर संख्या अथवा नाम" data-eng="Address Line 1 (Premise Number or Name)">
+              पता पंक्ति १ परिसर संख्या अथवा नाम
+            </label>
+            <input type="text" id="regAddr1" class="form-control" required
+                   placeholder="मकान अथवा दुकान संख्या या भवन का नाम"
+                   data-hin="मकान अथवा दुकान संख्या या भवन का नाम"
+                   data-eng="Premise Number or Name">
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" data-hin="पता पंक्ति २ उप इलाका" data-eng="Address Line 2 (Sub-locality)">
+              पता पंक्ति २ उप इलाका
+            </label>
+            <input type="text" id="regAddr2" class="form-control"
+                   placeholder="उप इलाका"
+                   data-hin="उप इलाका"
+                   data-eng="Sub-locality">
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" data-hin="पता पंक्ति ३ इलाका" data-eng="Address Line 3 (Locality)">
+              पता पंक्ति ३ इलाका
+            </label>
+            <input type="text" id="regAddr3" class="form-control"
+                   placeholder="इलाका अथवा कॉलोनी"
+                   data-hin="इलाका अथवा कॉलोनी"
+                   data-eng="Locality">
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" data-hin="राज्य" data-eng="State">
+              राज्य
+            </label>
+            <select id="regState" class="form-control">
+              <option value="Haryana">Haryana</option>
+              <option value="Delhi">Delhi</option>
+              <option value="Punjab">Punjab</option>
+              <option value="Uttar Pradesh">Uttar Pradesh</option>
+              <option value="Rajasthan">Rajasthan</option>
+              <option value="Chandigarh">Chandigarh</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" data-hin="जिला" data-eng="District">
+              जिला
+            </label>
+            <input type="text" id="regDistrict" class="form-control" required value="Rohtak">
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" data-hin="पिन कोड" data-eng="Pincode">
+              पिन कोड
+            </label>
+            <input type="text" id="regPincode" class="form-control" required maxlength="6" value="124001">
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" data-hin="पासवर्ड" data-eng="Password">
+              पासवर्ड
+            </label>
+            <input type="password" id="regPassword" class="form-control" required minlength="8"
+                   placeholder="न्यूनतम ८ वर्ण"
+                   data-hin="न्यूनतम ८ वर्ण"
+                   data-eng="Min 8 characters">
+          </div>
+
+          <div class="form-group full-width">
+            <label class="form-label" data-hin="सुरक्षा कोड" data-eng="Security Code">
+              सुरक्षा कोड
+            </label>
+            <div style="display: flex; gap: 10px; align-items: center; margin-bottom: 8px;">
+              <div id="captchaSvgContainer" style="height: 42px; border: 1.5px solid var(--gold-dark); border-radius: 6px; overflow: hidden; background: var(--bg-card); display: flex; align-items: center;"></div>
+              <button type="button" onclick="loadCaptcha()" class="btn-header btn-outline" style="padding: 8px 12px;">🔄</button>
+            </div>
+            <input type="text" id="regCaptcha" class="form-control" required maxlength="6"
+                   placeholder="सुरक्षा कोड दर्ज करें"
+                   data-hin="सुरक्षा कोड दर्ज करें"
+                   data-eng="Enter Security Code">
+          </div>
+
+        </div>
+
+        <button type="submit" id="regSubmitBtn" class="btn-header btn-gold" style="width: 100%; justify-content: center; padding: 14px; margin-top: 24px; font-size: 15px;">
+          <span data-hin="पंजीकरण पूर्ण करें" data-eng="Complete Registration">पंजीकरण पूर्ण करें</span>
+        </button>
+
+        <p style="text-align: center; margin-top: 16px; font-size: 13px;">
+          <span data-hin="पहले से पंजीकृत हैं?" data-eng="Already registered?">पहले से पंजीकृत हैं?</span>
+          <a href="/Signin" style="color: var(--terracotta); font-weight: 700; margin-left: 6px;" data-hin="यहाँ साइन इन करें" data-eng="Sign In Here">
+            यहाँ साइन इन करें
+          </a>
+        </p>
+      </form>
+    </div>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="main-footer">
+    <div class="footer-bottom">
+      <span>© 2026 CPGRAMS • cpgrams.sadahaq.org • All Rights Reserved</span>
+    </div>
+  </footer>
+
+  <script src="/js/cpgrams.js"></script>
+  <script>
+    let currentCaptchaSession = '';
+
+    async function loadCaptcha() {
+      try {
+        const res = await fetch('/api/captcha');
+        const data = await res.json();
+        currentCaptchaSession = data.sessionId;
+        document.getElementById('captchaSvgContainer').innerHTML = data.captchaSvg;
+      } catch (e) {
+        console.error('Captcha load failed', e);
+      }
+    }
+
+    async function handleRegister(e) {
+      e.preventDefault();
+      const alertBox = document.getElementById('regAlert');
+      alertBox.style.display = 'none';
+
+      const btn = document.getElementById('regSubmitBtn');
+      btn.disabled = true;
+
+      const payload = {
+        name: document.getElementById('regName').value.trim(),
+        sex: document.getElementById('regSex').value,
+        mobileNo: document.getElementById('regMobile').value.trim(),
+        emailAddress: document.getElementById('regEmail').value.trim(),
+        address1: document.getElementById('regAddr1').value.trim(),
+        address2: document.getElementById('regAddr2').value.trim(),
+        address3: document.getElementById('regAddr3').value.trim(),
+        country: 'India',
+        state: document.getElementById('regState').value,
+        district: document.getElementById('regDistrict').value.trim(),
+        pincode: document.getElementById('regPincode').value.trim(),
+        password: document.getElementById('regPassword').value,
+        captcha: document.getElementById('regCaptcha').value.trim(),
+        sessionId: currentCaptchaSession
+      };
+
+      try {
+        const res = await fetch('/api/auth/register', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload)
+        });
+
+        const data = await res.json();
+        if (res.ok && data.success) {
+          alert(CPGRAMS.currentLang === 'hin' ? 'पंजीकरण सफल! अब साइन इन करें।' : 'Registration successful! Please sign in now.');
+          window.location.href = '/Signin';
+        } else {
+          alertBox.innerText = data.detail || (CPGRAMS.currentLang === 'hin' ? 'पंजीकरण विफल' : 'Registration Failed');
+          alertBox.style.display = 'block';
+          loadCaptcha();
+          document.getElementById('regCaptcha').value = '';
+        }
+      } catch (err) {
+        alertBox.innerText = CPGRAMS.currentLang === 'hin' ? 'सर्वर त्रुटि।' : 'Server Error.';
+        alertBox.style.display = 'block';
+      } finally {
+        btn.disabled = false;
+      }
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      loadCaptcha();
+    });
+  </script>
+</body>
+</html>

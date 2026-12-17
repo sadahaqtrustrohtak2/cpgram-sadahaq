@@ -1,0 +1,592 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CPGRAMS - Citizen Desk</title>
+  <link rel="shortcut icon" href="/Images/favicon.ico" type="image/x-icon">
+  <link rel="stylesheet" href="/css/cpgrams.css">
+</head>
+<body>
+
+  <!-- RUNNING DISCLAIMER TICKER -->
+  <div class="disclaimer-ticker-bar" id="disclaimerTickerBar">
+    <div class="disclaimer-badge">
+      <span>📢</span>
+      <span data-hin="एआई जन सहायता मंच" data-eng="AI CITIZEN ASSISTANCE">एआई जन सहायता मंच</span>
+    </div>
+    <div class="ticker-marquee-wrap">
+      <div class="ticker-marquee-text" id="disclaimerTickerText"
+           data-hin="अस्वीकरण: यह कोई आधिकारिक सरकारी पोर्टल नहीं है। यह गैर-आईटी नागरिकों की सहायता के लिए एआई-सक्षम निःशुल्क पोर्टल है, जहाँ वे केवल हिंदी में बोलकर अपनी पीड़ा, समस्याएं और मुद्दे बता सकते हैं ताकि हमारा एआई सहायक उनकी शिकायत को केंद्र सरकार अथवा राज्य/केंद्र शासित प्रदेश के संबंधित विभाग में प्रस्तुत करने में सहायता कर सके। हम कोई शुल्क नहीं लेते हैं, यह भारत के सभी नागरिकों के लिए शत-प्रतिशत निःशुल्क है।"
+           data-eng="Disclaimer: This is not an official government portal. This is an AI-enabled portal to help non-IT savvy citizens just by speaking in Hindi their pain, problems, and issues so that this AI agent can help citizens submit their grievances to the respective department of Central Government or State/UT. We do not charge any fee, this is 100% free for all citizens of India.">
+        अस्वीकरण: यह कोई आधिकारिक सरकारी पोर्टल नहीं है। यह गैर-आईटी नागरिकों की सहायता के लिए एआई-सक्षम निःशुल्क पोर्टल है, जहाँ वे केवल हिंदी में बोलकर अपनी पीड़ा, समस्याएं और मुद्दे बता सकते हैं ताकि हमारा एआई सहायक उनकी शिकायत को केंद्र सरकार अथवा राज्य/केंद्र शासित प्रदेश के संबंधित विभाग में प्रस्तुत करने में सहायता कर सके। हम कोई शुल्क नहीं लेते हैं, यह भारत के सभी नागरिकों के लिए शत-प्रतिशत निःशुल्क है।
+      </div>
+    </div>
+  </div>
+
+  <!-- TOP GOVT BAR -->
+  <div class="top-gov-bar">
+    <div class="left-text">
+      <span>🇮🇳 भारत सरकार | Government of India</span>
+      <span>•</span>
+      <span data-hin="कार्मिक, लोक शिकायत और पेंशन मंत्रालय" data-eng="Ministry of Personnel, Public Grievances & Pensions">
+        कार्मिक, लोक शिकायत और पेंशन मंत्रालय
+      </span>
+    </div>
+    <div class="right-actions">
+      <button class="lang-btn" id="langToggleBtn">English</button>
+    </div>
+  </div>
+
+  <!-- MAIN HEADER -->
+  <header class="main-header">
+    <div class="header-brand">
+      <a href="/" style="display: flex; align-items: center; gap: 14px;">
+        <img src="/Images/iconHome/logo.png" alt="Emblem" class="gov-logo" onerror="this.src='/Content/loginAssets/img/logo.png'">
+        <div class="brand-text">
+          <h1>CPGRAMS <span class="ai-pill">AI ENABLED</span></h1>
+          <p data-hin="नागरिक शिकायत डैशबोर्ड" data-eng="Citizen Grievance Desk">
+            नागरिक शिकायत डैशबोर्ड
+          </p>
+        </div>
+      </a>
+    </div>
+    <div class="header-actions">
+      <div style="text-align: right; margin-right: 12px;">
+        <strong id="deskUserName" style="font-size: 14px; color: var(--brown-dark);">नागरिक</strong>
+        <p id="deskUserEmail" style="font-size: 11px; color: var(--brown-light);">presidentitunion@sadahaq.org</p>
+      </div>
+      <button onclick="CPGRAMS.logout()" class="btn-header btn-outline">
+        <span>🚪</span>
+        <span data-hin="लॉग आउट" data-eng="Sign Out">लॉग आउट</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- NAVBAR -->
+  <nav class="nav-bar">
+    <a href="/" class="nav-item" data-hin="मुख्य पृष्ठ" data-eng="Home">मुख्य पृष्ठ</a>
+    <a href="/desk" class="nav-item active" data-hin="डैशबोर्ड" data-eng="Dashboard">डैशबोर्ड</a>
+    <a href="/flow" class="nav-item" data-hin="चित्रात्मक यूएक्स प्रवाह" data-eng="Pictorial UX Flow">चित्रात्मक यूएक्स प्रवाह</a>
+    <a href="javascript:void(0)" onclick="openLodgeModal()" class="nav-item" data-hin="शिकायत दर्ज करें" data-eng="Lodge Grievance">शिकायत दर्ज करें</a>
+    <a href="/Status" class="nav-item" data-hin="स्थिति जांचें" data-eng="View Status">स्थिति जांचें</a>
+    <a href="/Home/Faq" class="nav-item" data-hin="अक्सर पूछे जाने वाले प्रश्न" data-eng="FAQs">अक्सर पूछे जाने वाले प्रश्न</a>
+    <a href="/Home/ContactUs" class="nav-item" data-hin="सहायता" data-eng="Support">सहायता</a>
+  </nav>
+
+  <!-- DESK CONTAINER -->
+  <main class="page-container">
+
+    <!-- USER PROFILE SUMMARY CARD -->
+    <div class="card-panel" style="background: linear-gradient(135deg, var(--bg-card) 0%, var(--bg-cream-dark) 100%);">
+      <div style="display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: 16px;">
+        <div>
+          <h2 style="font-size: 24px; color: var(--brown-dark); margin-bottom: 6px; font-weight: 800;">
+            <span data-hin="स्वागतम्," data-eng="Welcome,">स्वागतम्,</span>
+            <span id="profileWelcomeName">President IT Union</span>
+          </h2>
+          <p style="font-size: 13px; color: var(--brown-light); margin-bottom: 4px;">
+            <strong>📍 <span data-hin="पता:" data-eng="Address:">पता:</span></strong>
+            <span id="profileAddress">Sadahaqtrust shop no 4 grond Floor, Rohtak, Haryana - 124001</span>
+          </p>
+          <p style="font-size: 13px; color: var(--brown-light);">
+            <strong>📱 <span data-hin="मोबाइल:" data-eng="Mobile:">मोबाइल:</span></strong>
+            <span id="profileMobile">8278977259</span>
+            <span style="margin: 0 10px;">•</span>
+            <strong>✉️ <span data-hin="ईमेल:" data-eng="Email:">ईमेल:</span></strong>
+            <span id="profileEmail">presidentitunion@sadahaq.org</span>
+          </p>
+        </div>
+
+        <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+          <button onclick="CPGRAMS.startVoiceGrievance()" class="btn-voice-hero" style="padding: 10px 20px; font-size: 13px;">
+            <span>🎙️</span>
+            <span data-hin="हिंदी में बोलकर दर्ज करें" data-eng="Speak in Hindi to Lodge">हिंदी में बोलकर दर्ज करें</span>
+          </button>
+          <button onclick="openLodgeModal()" class="btn-header btn-terracotta" style="padding: 10px 20px; font-size: 13px;">
+            <span>✍️</span>
+            <span data-hin="नई लोक शिकायत प्रपत्र" data-eng="Lodge New Grievance">नई लोक शिकायत प्रपत्र</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- COUNTERS -->
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 14px; margin-top: 22px;">
+        <div class="stat-card">
+          <div class="num" id="statTotal">0</div>
+          <div class="label" data-hin="कुल दर्ज शिकायतें" data-eng="Total Registered">कुल दर्ज शिकायतें</div>
+        </div>
+        <div class="stat-card">
+          <div class="num" id="statPending" style="color: var(--terracotta);">0</div>
+          <div class="label" data-hin="संवीक्षाधीन अथवा लंबित" data-eng="Under Scrutiny">संवीक्षाधीन अथवा लंबित</div>
+        </div>
+        <div class="stat-card">
+          <div class="num" id="statDisposed" style="color: var(--green);">0</div>
+          <div class="label" data-hin="निस्तारित शिकायतें" data-eng="Closed / Resolved">निस्तारित शिकायतें</div>
+        </div>
+        <div class="stat-card">
+          <div class="num" id="statAppeals" style="color: var(--gold-dark);">0</div>
+          <div class="label" data-hin="दायर प्रथम अपीलें" data-eng="Appeals Filed">दायर प्रथम अपीलें</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- GRIEVANCES LIST PANEL -->
+    <div class="card-panel">
+      <div class="card-title">
+        <span data-hin="आपकी लोक शिकायतें" data-eng="Your Public Grievances">आपकी लोक शिकायतें</span>
+        <button onclick="loadUserGrievances()" class="btn-header btn-outline" style="padding: 6px 12px; font-size: 12px;">
+          <span>🔄</span>
+          <span data-hin="ताज़ा करें" data-eng="Refresh">ताज़ा करें</span>
+        </button>
+      </div>
+
+      <div style="overflow-x: auto;">
+        <table class="custom-table" id="grievanceTable">
+          <thead>
+            <tr>
+              <th data-hin="पंजीकरण संख्या" data-eng="Registration No">पंजीकरण संख्या</th>
+              <th data-hin="विभाग या मंत्रालय" data-eng="Ministry / Department">विभाग या मंत्रालय</th>
+              <th data-hin="विषय" data-eng="Subject">विषय</th>
+              <th data-hin="पंजीकरण तिथि" data-eng="Date of Filing">पंजीकरण तिथि</th>
+              <th data-hin="वर्तमान स्थिति" data-eng="Current Status">वर्तमान स्थिति</th>
+              <th data-hin="कार्यवाही" data-eng="Actions">कार्यवाही</th>
+            </tr>
+          </thead>
+          <tbody id="grievanceTableBody">
+            <tr>
+              <td colspan="6" style="text-align: center; padding: 24px; color: var(--brown-light);" data-hin="डेटा लोड हो रहा है..." data-eng="Loading data...">
+                डेटा लोड हो रहा है...
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+  </main>
+
+  <!-- LODGE GRIEVANCE MODAL -->
+  <div id="lodgeModal" style="display: none; position: fixed; inset: 0; background: rgba(44, 24, 16, 0.6); z-index: 1200; overflow-y: auto; padding: 20px;">
+    <div class="card-panel" style="max-width: 760px; margin: 40px auto; background: var(--bg-card); border: 2px solid var(--gold);">
+      <div class="card-title">
+        <span data-hin="लोक शिकायत पंजीकरण प्रपत्र" data-eng="Public Grievance Lodging Form">लोक शिकायत पंजीकरण प्रपत्र</span>
+        <button onclick="closeLodgeModal()" style="background: none; border: none; font-size: 20px; cursor: pointer; color: var(--brown-dark);">✕</button>
+      </div>
+
+      <div id="lodgeAlert" style="display: none; background: #FFF2E8; border: 1.5px solid var(--terracotta); border-radius: 6px; padding: 10px 14px; color: var(--terracotta); font-size: 13px; font-weight: 600; margin-bottom: 16px;"></div>
+
+      <form id="lodgeForm" onsubmit="handleLodgeSubmit(event)">
+        <div class="form-grid">
+
+          <div class="form-group full-width">
+            <label class="form-label" data-hin="संबंधित मंत्रालय अथवा विभाग" data-eng="Ministry / Department">
+              संबंधित मंत्रालय अथवा विभाग
+            </label>
+            <select id="lodgeDeptSelect" class="form-control" required>
+              <option value="" data-hin="मंत्रालय चुनें..." data-eng="Select Ministry...">मंत्रालय चुनें...</option>
+            </select>
+          </div>
+
+          <div class="form-group full-width">
+            <label class="form-label" data-hin="शिकायत की श्रेणी" data-eng="Grievance Category">
+              शिकायत की श्रेणी
+            </label>
+            <select id="lodgeCategorySelect" class="form-control" required>
+              <option value="सेवा वितरण एवं पोर्टल पहुंच" data-hin="सेवा वितरण एवं पोर्टल पहुंच" data-eng="Service Delivery / Portal Access">सेवा वितरण एवं पोर्टल पहुंच</option>
+              <option value="वेतन पेंशन एवं भविष्य निधि" data-hin="वेतन पेंशन एवं भविष्य निधि" data-eng="Salary, Pension & Provident Fund">वेतन पेंशन एवं भविष्य निधि</option>
+              <option value="नागरिक सेवाओं में देरी" data-hin="नागरिक सेवाओं में देरी" data-eng="Delay in Public Service Delivery">नागरिक सेवाओं में देरी</option>
+              <option value="प्रशासनिक भ्रष्टाचार एवं लापरवाही" data-hin="प्रशासनिक भ्रष्टाचार एवं लापरवाही" data-eng="Administrative Corruption / Negligence">प्रशासनिक भ्रष्टाचार एवं लापरवाही</option>
+              <option value="अन्य सार्वजनिक समस्या" data-hin="अन्य सार्वजनिक समस्या" data-eng="Other Public Issue">अन्य सार्वजनिक समस्या</option>
+            </select>
+          </div>
+
+          <div class="form-group full-width">
+            <label class="form-label" data-hin="शिकायत का संक्षिप्त विषय" data-eng="Brief Subject of Grievance">
+              शिकायत का संक्षिप्त विषय
+            </label>
+            <input type="text" id="lodgeSubject" class="form-control" required maxlength="150"
+                   placeholder="संक्षिप्त विषय"
+                   data-hin="संक्षिप्त विषय"
+                   data-eng="Brief Subject"
+                   oninput="checkSpecialChars(this, 'subjectWarn')">
+            <div id="subjectWarn" class="char-warning-box">
+              <span data-hin="विशेष वर्ण ([~!#$^*+={}[]|\'\"<>]) निषिद्ध हैं।" data-eng="Prohibited special characters detected.">
+                विशेष वर्ण निषिद्ध हैं।
+              </span>
+            </div>
+          </div>
+
+          <div class="form-group full-width">
+            <label class="form-label" data-hin="शिकायत का विस्तृत विवरण अधिकतम ४००० वर्ण" data-eng="Detailed Grievance Description (Max 4000 chars)">
+              शिकायत का विस्तृत विवरण अधिकतम ४००० वर्ण
+            </label>
+            <textarea id="lodgeDescription" class="form-control" required maxlength="4000"
+                      placeholder="शिकायत का विस्तृत विवरण यहाँ लिखें..."
+                      data-hin="शिकायत का विस्तृत विवरण यहाँ लिखें..."
+                      data-eng="Type detailed grievance here..."
+                      oninput="checkSpecialChars(this, 'descWarn')"></textarea>
+            <div id="descWarn" class="char-warning-box">
+              <span data-hin="विशेष वर्ण ([~!#$^*+={}[]|\'\"<>]) निषिद्ध हैं।" data-eng="Prohibited special characters detected.">
+                विशेष वर्ण निषिद्ध हैं।
+              </span>
+            </div>
+          </div>
+
+          <div class="form-group full-width">
+            <label class="form-label" data-hin="सहायक दस्तावेज पीडीएफ प्रारूप अधिकतम १ एमबी" data-eng="Supporting Document (PDF only, max 1 MB)">
+              सहायक दस्तावेज पीडीएफ प्रारूप अधिकतम १ एमबी
+            </label>
+            <input type="file" id="lodgeFile" class="form-control" accept="application/pdf" onchange="handleFileUpload(this)">
+            <div id="fileUploadStatus" style="font-size: 12px; color: var(--green); font-weight: 700; margin-top: 4px;"></div>
+          </div>
+
+        </div>
+
+        <div style="display: flex; gap: 12px; justify-content: flex-end; margin-top: 24px;">
+          <button type="button" onclick="closeLodgeModal()" class="btn-header btn-outline">
+            <span data-hin="रद्द करें" data-eng="Cancel">रद्द करें</span>
+          </button>
+          <button type="submit" id="lodgeSubmitBtn" class="btn-header btn-terracotta" style="padding: 10px 24px;">
+            <span data-hin="शिकायत प्रस्तुत करें" data-eng="Submit Grievance">शिकायत प्रस्तुत करें</span>
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- STATUS TIMELINE MODAL -->
+  <div id="timelineModal" style="display: none; position: fixed; inset: 0; background: rgba(44, 24, 16, 0.6); z-index: 1200; overflow-y: auto; padding: 20px;">
+    <div class="card-panel" style="max-width: 680px; margin: 40px auto; background: var(--bg-card); border: 2px solid var(--gold);">
+      <div class="card-title">
+        <span id="timelineModalTitle">शिकायत स्थिति विवरण</span>
+        <button onclick="closeTimelineModal()" style="background: none; border: none; font-size: 20px; cursor: pointer; color: var(--brown-dark);">✕</button>
+      </div>
+      <div id="timelineModalContent"></div>
+    </div>
+  </div>
+
+  <!-- APPEAL MODAL -->
+  <div id="appealModal" style="display: none; position: fixed; inset: 0; background: rgba(44, 24, 16, 0.6); z-index: 1200; overflow-y: auto; padding: 20px;">
+    <div class="card-panel" style="max-width: 620px; margin: 40px auto; background: var(--bg-card); border: 2px solid var(--gold);">
+      <div class="card-title">
+        <span data-hin="प्रथम अपील प्रपत्र" data-eng="First Appeal Form">प्रथम अपील प्रपत्र</span>
+        <button onclick="closeAppealModal()" style="background: none; border: none; font-size: 20px; cursor: pointer; color: var(--brown-dark);">✕</button>
+      </div>
+
+      <input type="hidden" id="appealGrievanceId">
+      <p id="appealRegLabel" style="font-size: 13px; font-weight: 700; color: var(--brown-dark); margin-bottom: 12px;"></p>
+
+      <form onsubmit="handleAppealSubmit(event)">
+        <div class="form-group" style="margin-bottom: 16px;">
+          <label class="form-label" data-hin="अपील का आधार अथवा कारण" data-eng="Ground of Appeal / Dissatisfaction">
+            अपील का आधार अथवा कारण
+          </label>
+          <textarea id="appealGrounds" class="form-control" required
+                    placeholder="अपील का विस्तृत कारण दर्ज करें..."
+                    data-hin="अपील का विस्तृत कारण दर्ज करें..."
+                    data-eng="State reasons for appeal..."></textarea>
+        </div>
+
+        <div style="display: flex; gap: 12px; justify-content: flex-end;">
+          <button type="button" onclick="closeAppealModal()" class="btn-header btn-outline">
+            <span data-hin="रद्द करें" data-eng="Cancel">रद्द करें</span>
+          </button>
+          <button type="submit" class="btn-header btn-terracotta">
+            <span data-hin="अपील दायर करें" data-eng="Submit Appeal">अपील दायर करें</span>
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <footer class="main-footer">
+    <div class="footer-bottom">
+      <span>© 2026 CPGRAMS • cpgrams.sadahaq.org • All Rights Reserved</span>
+    </div>
+  </footer>
+
+  <script src="/js/cpgrams.js"></script>
+  <script>
+    let uploadedDocUrl = null;
+
+    async function checkAuthAndLoad() {
+      try {
+        const res = await fetch('/api/auth/me');
+        if (!res.ok) {
+          window.location.href = '/Signin';
+          return;
+        }
+        const data = await res.json();
+        if (data.success && data.user) {
+          const u = data.user;
+          document.getElementById('deskUserName').innerText = u.name;
+          document.getElementById('deskUserEmail').innerText = u.email;
+          document.getElementById('profileWelcomeName').innerText = u.name;
+          document.getElementById('profileAddress').innerText = u.full_address;
+          document.getElementById('profileMobile').innerText = u.mobile_no;
+          document.getElementById('profileEmail').innerText = u.email;
+          loadDepartments();
+          loadUserGrievances();
+        }
+      } catch (e) {
+        window.location.href = '/Signin';
+      }
+    }
+
+    async function loadDepartments() {
+      try {
+        const res = await fetch('/api/departments');
+        const data = await res.json();
+        if (data.success) {
+          const sel = document.getElementById('lodgeDeptSelect');
+          sel.innerHTML = '<option value="">-- ' + (CPGRAMS.currentLang === 'hin' ? 'मंत्रालय अथवा विभाग चुनें' : 'Select Ministry / Department') + ' --</option>';
+          data.departments.forEach(d => {
+            const opt = document.createElement('option');
+            opt.value = d.id;
+            opt.innerText = CPGRAMS.currentLang === 'hin' ? `${d.dept_name_hin} (${d.ministry_name_hin})` : `${d.dept_name_eng} (${d.ministry_name_eng})`;
+            sel.appendChild(opt);
+          });
+        }
+      } catch (e) {}
+    }
+
+    async function loadUserGrievances() {
+      try {
+        const res = await fetch('/api/grievances');
+        const data = await res.json();
+        const tbody = document.getElementById('grievanceTableBody');
+
+        if (data.success && data.grievances) {
+          const list = data.grievances;
+          document.getElementById('statTotal').innerText = list.length;
+          document.getElementById('statPending').innerText = list.filter(x => x.status !== 'RESOLVED' && x.status !== 'CLOSED').length;
+          document.getElementById('statDisposed').innerText = list.filter(x => x.status === 'RESOLVED' || x.status === 'CLOSED').length;
+          document.getElementById('statAppeals').innerText = list.filter(x => x.appeal_status === 'APPEAL_FILED').length;
+
+          if (list.length === 0) {
+            tbody.innerHTML = `<tr><td colspan="6" style="text-align:center; padding:24px;">${CPGRAMS.currentLang === 'hin' ? 'कोई शिकायत पंजीकृत नहीं है।' : 'No grievances registered.'}</td></tr>`;
+            return;
+          }
+
+          tbody.innerHTML = '';
+          list.forEach(g => {
+            const tr = document.createElement('tr');
+            const deptText = CPGRAMS.currentLang === 'hin' ? g.dept_name_hin : g.dept_name_eng;
+            const subText = CPGRAMS.currentLang === 'hin' ? g.subject_hin : g.subject_eng;
+            const stageText = CPGRAMS.currentLang === 'hin' ? g.current_stage_hin : g.current_stage_eng;
+
+            let badgeClass = 'badge-pending';
+            if (g.status === 'UNDER_SCRUTINY') badgeClass = 'badge-scrutiny';
+            if (g.status === 'RESOLVED' || g.status === 'CLOSED') badgeClass = 'badge-resolved';
+
+            tr.innerHTML = `
+              <td><strong>${g.registration_no}</strong></td>
+              <td>${deptText}</td>
+              <td>${subText}</td>
+              <td>${g.created_at}</td>
+              <td><span class="badge ${badgeClass}">${stageText}</span></td>
+              <td style="display:flex; gap:6px;">
+                <button onclick="viewTimeline('${g.registration_no}')" class="btn-header btn-gold" style="padding:4px 8px; font-size:11px;">
+                  ${CPGRAMS.currentLang === 'hin' ? 'स्थिति देखें' : 'View Status'}
+                </button>
+                <button onclick="openAppealModal(${g.id}, '${g.registration_no}')" class="btn-header btn-outline" style="padding:4px 8px; font-size:11px;">
+                  ${CPGRAMS.currentLang === 'hin' ? 'अपील' : 'Appeal'}
+                </button>
+              </td>
+            `;
+            tbody.appendChild(tr);
+          });
+        }
+      } catch (e) {
+        console.error('Grievance fetch failed', e);
+      }
+    }
+
+    function checkSpecialChars(input, warnId) {
+      const prohibited = /[~!#$^*+={}\[\]|\'\"<>]/;
+      const warn = document.getElementById(warnId);
+      if (prohibited.test(input.value)) {
+        warn.style.display = 'block';
+      } else {
+        warn.style.display = 'none';
+      }
+    }
+
+    async function handleFileUpload(input) {
+      const file = input.files[0];
+      const statusDiv = document.getElementById('fileUploadStatus');
+      if (!file) return;
+
+      if (!file.name.toLowerCase().endsWith('.pdf')) {
+        alert(CPGRAMS.currentLang === 'hin' ? 'केवल पीडीएफ फाइल स्वीकार्य है।' : 'Only PDF files allowed.');
+        input.value = '';
+        return;
+      }
+      if (file.size > 1024 * 1024) {
+        alert(CPGRAMS.currentLang === 'hin' ? 'फाइल १ एमबी से कम होनी चाहिए।' : 'File must be under 1 MB.');
+        input.value = '';
+        return;
+      }
+
+      statusDiv.innerText = CPGRAMS.currentLang === 'hin' ? 'अपलोड एवं वायरस स्कैन प्रगति पर...' : 'Uploading and virus scanning...';
+      const fd = new FormData();
+      fd.append('file', file);
+
+      try {
+        const res = await fetch('/api/upload', { method: 'POST', body: fd });
+        const data = await res.json();
+        if (res.ok && data.success) {
+          uploadedDocUrl = data.url;
+          statusDiv.innerText = CPGRAMS.currentLang === 'hin' ? '✓ फाइल सत्यापित एवं अपलोड सफल!' : '✓ File verified and uploaded!';
+        } else {
+          statusDiv.innerText = 'अपलोड विफल';
+        }
+      } catch (e) {
+        statusDiv.innerText = 'अपलोड त्रुटि';
+      }
+    }
+
+    function openLodgeModal() {
+      document.getElementById('lodgeModal').style.display = 'block';
+    }
+
+    function closeLodgeModal() {
+      document.getElementById('lodgeModal').style.display = 'none';
+    }
+
+    async function handleLodgeSubmit(e) {
+      e.preventDefault();
+      const alertBox = document.getElementById('lodgeAlert');
+      alertBox.style.display = 'none';
+
+      const deptId = document.getElementById('lodgeDeptSelect').value;
+      const cat = document.getElementById('lodgeCategorySelect').value;
+      const sub = document.getElementById('lodgeSubject').value.trim();
+      const desc = document.getElementById('lodgeDescription').value.trim();
+
+      const btn = document.getElementById('lodgeSubmitBtn');
+      btn.disabled = true;
+
+      try {
+        const res = await fetch('/api/grievances', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            departmentId: parseInt(deptId),
+            categoryEng: cat,
+            categoryHin: cat,
+            subjectEng: sub,
+            subjectHin: sub,
+            descriptionEng: desc,
+            descriptionHin: desc,
+            documentUrl: uploadedDocUrl
+          })
+        });
+
+        const data = await res.json();
+        if (res.ok && data.success) {
+          alert((CPGRAMS.currentLang === 'hin' ? 'शिकायत सफलतापूर्वक पंजीकृत! पंजीकरण संख्या: ' : 'Grievance lodged successfully! Reg No: ') + data.registrationNo);
+          closeLodgeModal();
+          document.getElementById('lodgeForm').reset();
+          uploadedDocUrl = null;
+          loadUserGrievances();
+        } else {
+          alertBox.innerText = data.detail || 'त्रुटि हुई';
+          alertBox.style.display = 'block';
+        }
+      } catch (err) {
+        alertBox.innerText = 'सर्वर त्रुटि';
+        alertBox.style.display = 'block';
+      } finally {
+        btn.disabled = false;
+      }
+    }
+
+    async function viewTimeline(regNo) {
+      try {
+        const res = await fetch('/api/grievances/track/' + encodeURIComponent(regNo));
+        const data = await res.json();
+        if (data.success && data.grievance) {
+          const g = data.grievance;
+          document.getElementById('timelineModalTitle').innerText = (CPGRAMS.currentLang === 'hin' ? 'शिकायत स्थिति: ' : 'Status: ') + g.registration_no;
+          let html = `
+            <div style="background:var(--bg-cream-dark); padding:14px; border-radius:6px; margin-bottom:18px;">
+              <p><strong>${CPGRAMS.currentLang === 'hin' ? 'विभाग:' : 'Department:'}</strong> ${CPGRAMS.currentLang === 'hin' ? g.dept_name_hin : g.dept_name_eng}</p>
+              <p><strong>${CPGRAMS.currentLang === 'hin' ? 'विषय:' : 'Subject:'}</strong> ${CPGRAMS.currentLang === 'hin' ? g.subject_hin : g.subject_eng}</p>
+              <p><strong>${CPGRAMS.currentLang === 'hin' ? 'नोडल अधिकारी:' : 'Nodal Officer:'}</strong> ${g.nodal_officer_name} (${g.nodal_officer_designation})</p>
+            </div>
+            <h4 style="color:var(--brown-dark);">${CPGRAMS.currentLang === 'hin' ? 'कार्यवाही इतिहास:' : 'Action History:'}</h4>
+            <ul class="timeline-list">
+          `;
+
+          g.timeline.forEach(t => {
+            const stage = CPGRAMS.currentLang === 'hin' ? t.stage_hin : t.stage_eng;
+            const remarks = CPGRAMS.currentLang === 'hin' ? t.remarks_hin : t.remarks_eng;
+            html += `
+              <li class="timeline-item done">
+                <div class="timeline-title">${stage}</div>
+                <div class="timeline-desc">${remarks}</div>
+                <div class="timeline-meta">${t.action_date} • ${t.action_by}</div>
+              </li>
+            `;
+          });
+          html += '</ul>';
+          document.getElementById('timelineModalContent').innerHTML = html;
+          document.getElementById('timelineModal').style.display = 'block';
+        }
+      } catch (e) {
+        alert('स्थिति विवरण प्राप्त करने में असमर्थ');
+      }
+    }
+
+    function closeTimelineModal() {
+      document.getElementById('timelineModal').style.display = 'none';
+    }
+
+    function openAppealModal(gid, regNo) {
+      document.getElementById('appealGrievanceId').value = gid;
+      document.getElementById('appealRegLabel').innerText = (CPGRAMS.currentLang === 'hin' ? 'शिकायत संख्या: ' : 'Grievance No: ') + regNo;
+      document.getElementById('appealModal').style.display = 'block';
+    }
+
+    function closeAppealModal() {
+      document.getElementById('appealModal').style.display = 'none';
+    }
+
+    async function handleAppealSubmit(e) {
+      e.preventDefault();
+      const gid = document.getElementById('appealGrievanceId').value;
+      const grounds = document.getElementById('appealGrounds').value.trim();
+
+      try {
+        const res = await fetch('/api/appeals', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            grievanceId: parseInt(gid),
+            groundOfAppealEng: grounds,
+            groundOfAppealHin: grounds
+          })
+        });
+
+        const data = await res.json();
+        if (res.ok && data.success) {
+          alert((CPGRAMS.currentLang === 'hin' ? 'प्रथम अपील दर्ज! अपील संख्या: ' : 'Appeal filed! Appeal No: ') + data.appealNo);
+          closeAppealModal();
+          loadUserGrievances();
+        } else {
+          alert(data.detail || 'अपील दर्ज करने में त्रुटि');
+        }
+      } catch (err) {
+        alert('सर्वर त्रुटि');
+      }
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      checkAuthAndLoad();
+    });
+  </script>
+</body>
+</html>

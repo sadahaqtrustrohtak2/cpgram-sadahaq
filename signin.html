@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CPGRAMS - Signin</title>
+  <link rel="shortcut icon" href="/Images/favicon.ico" type="image/x-icon">
+  <link rel="stylesheet" href="/css/cpgrams.css">
+</head>
+<body>
+
+  <!-- RUNNING DISCLAIMER TICKER -->
+  <div class="disclaimer-ticker-bar" id="disclaimerTickerBar">
+    <div class="disclaimer-badge">
+      <span>📢</span>
+      <span data-hin="एआई जन सहायता मंच" data-eng="AI CITIZEN ASSISTANCE">एआई जन सहायता मंच</span>
+    </div>
+    <div class="ticker-marquee-wrap">
+      <div class="ticker-marquee-text" id="disclaimerTickerText"
+           data-hin="अस्वीकरण: यह कोई आधिकारिक सरकारी पोर्टल नहीं है। यह गैर-आईटी नागरिकों की सहायता के लिए एआई-सक्षम निःशुल्क पोर्टल है, जहाँ वे केवल हिंदी में बोलकर अपनी पीड़ा, समस्याएं और मुद्दे बता सकते हैं ताकि हमारा एआई सहायक उनकी शिकायत को केंद्र सरकार अथवा राज्य/केंद्र शासित प्रदेश के संबंधित विभाग में प्रस्तुत करने में सहायता कर सके। हम कोई शुल्क नहीं लेते हैं, यह भारत के सभी नागरिकों के लिए शत-प्रतिशत निःशुल्क है।"
+           data-eng="Disclaimer: This is not an official government portal. This is an AI-enabled portal to help non-IT savvy citizens just by speaking in Hindi their pain, problems, and issues so that this AI agent can help citizens submit their grievances to the respective department of Central Government or State/UT. We do not charge any fee, this is 100% free for all citizens of India.">
+        अस्वीकरण: यह कोई आधिकारिक सरकारी पोर्टल नहीं है। यह गैर-आईटी नागरिकों की सहायता के लिए एआई-सक्षम निःशुल्क पोर्टल है, जहाँ वे केवल हिंदी में बोलकर अपनी पीड़ा, समस्याएं और मुद्दे बता सकते हैं ताकि हमारा एआई सहायक उनकी शिकायत को केंद्र सरकार अथवा राज्य/केंद्र शासित प्रदेश के संबंधित विभाग में प्रस्तुत करने में सहायता कर सके। हम कोई शुल्क नहीं लेते हैं, यह भारत के सभी नागरिकों के लिए शत-प्रतिशत निःशुल्क है।
+      </div>
+    </div>
+  </div>
+
+  <!-- TOP GOVT BAR -->
+  <div class="top-gov-bar">
+    <div class="left-text">
+      <span>🇮🇳 भारत सरकार | Government of India</span>
+      <span>•</span>
+      <span data-hin="कार्मिक, लोक शिकायत और पेंशन मंत्रालय" data-eng="Ministry of Personnel, Public Grievances & Pensions">
+        कार्मिक, लोक शिकायत और पेंशन मंत्रालय
+      </span>
+    </div>
+    <div class="right-actions">
+      <button class="lang-btn" id="langToggleBtn">English</button>
+    </div>
+  </div>
+
+  <!-- MAIN HEADER -->
+  <header class="main-header">
+    <div class="header-brand">
+      <a href="/" style="display: flex; align-items: center; gap: 14px;">
+        <img src="/Images/iconHome/logo.png" alt="Emblem" class="gov-logo" onerror="this.src='/Content/loginAssets/img/logo.png'">
+        <div class="brand-text">
+          <h1>CPGRAMS <span class="ai-pill">AI ENABLED</span></h1>
+          <p data-hin="केंद्रीकृत लोक शिकायत निवारण और निगरानी प्रणाली" data-eng="Centralised Public Grievance Redress And Monitoring System">
+            केंद्रीकृत लोक शिकायत निवारण और निगरानी प्रणाली
+          </p>
+        </div>
+      </a>
+    </div>
+    <div class="header-actions">
+      <a href="/Registration" class="btn-header btn-outline">
+        <span>📝</span>
+        <span data-hin="नया पंजीकरण" data-eng="New User? Register">नया पंजीकरण</span>
+      </a>
+    </div>
+  </header>
+
+  <!-- NAVBAR -->
+  <nav class="nav-bar">
+    <a href="/" class="nav-item" data-hin="मुख्य पृष्ठ" data-eng="Home">मुख्य पृष्ठ</a>
+    <a href="/Registration" class="nav-item" data-hin="नागरिक पंजीकरण" data-eng="Registration">नागरिक पंजीकरण</a>
+    <a href="/Status" class="nav-item" data-hin="स्थिति देखें" data-eng="View Status">स्थिति देखें</a>
+    <a href="/Home/Faq" class="nav-item" data-hin="अक्सर पूछे जाने वाले प्रश्न" data-eng="FAQs">अक्सर पूछे जाने वाले प्रश्न</a>
+    <a href="/Home/ContactUs" class="nav-item" data-hin="संपर्क करें" data-eng="Contact Us">संपर्क करें</a>
+  </nav>
+
+  <!-- SIGNIN CONTENT -->
+  <main class="page-container" style="max-width: 520px; margin-top: 40px;">
+    <div class="card-panel">
+      <h2 class="card-title">
+        <span data-hin="नागरिक साइन इन" data-eng="Citizen Sign In">नागरिक साइन इन</span>
+        <span>🔐</span>
+      </h2>
+
+      <div id="signinAlert" style="display: none; background: #FFF2E8; border: 1px solid var(--terracotta); border-radius: 6px; padding: 10px 14px; color: var(--terracotta); font-size: 13px; font-weight: 600; margin-bottom: 16px;"></div>
+
+      <form id="signinForm" onsubmit="handleSignin(event)">
+        <div class="form-group" style="margin-bottom: 16px;">
+          <label class="form-label" data-hin="उपयोगकर्ता नाम या मोबाइल नंबर या ईमेल आईडी" data-eng="Mobile No / Email Id / Username">
+            उपयोगकर्ता नाम या मोबाइल नंबर या ईमेल आईडी
+          </label>
+          <input type="text" id="usernameInput" class="form-control" required
+                 placeholder="मोबाइल नंबर / ईमेल आईडी"
+                 data-hin="मोबाइल नंबर या ईमेल आईडी या उपयोगकर्ता नाम"
+                 data-eng="Mobile No / Email Id / Username">
+        </div>
+
+        <div class="form-group" style="margin-bottom: 16px;">
+          <label class="form-label" data-hin="पासवर्ड" data-eng="Password">
+            पासवर्ड
+          </label>
+          <input type="password" id="passwordInput" class="form-control" required
+                 placeholder="पासवर्ड दर्ज करें"
+                 data-hin="पासवर्ड दर्ज करें"
+                 data-eng="Enter Password">
+        </div>
+
+        <!-- CAPTCHA -->
+        <div class="form-group" style="margin-bottom: 20px;">
+          <label class="form-label" data-hin="सुरक्षा कोड" data-eng="Security Code (Captcha)">
+            सुरक्षा कोड
+          </label>
+          <div style="display: flex; gap: 10px; align-items: center; margin-bottom: 8px;">
+            <div id="captchaSvgContainer" style="height: 42px; border: 1.5px solid var(--gold-dark); border-radius: 6px; overflow: hidden; background: var(--bg-card); display: flex; align-items: center;"></div>
+            <button type="button" onclick="loadCaptcha()" class="btn-header btn-outline" style="padding: 8px 12px;" title="कोड पुनः लोड करें">🔄</button>
+          </div>
+          <input type="text" id="captchaInput" class="form-control" required maxlength="6"
+                 placeholder="सुरक्षा कोड दर्ज करें"
+                 data-hin="सुरक्षा कोड दर्ज करें"
+                 data-eng="Enter Security Code">
+        </div>
+
+        <button type="submit" id="submitBtn" class="btn-header btn-gold" style="width: 100%; justify-content: center; padding: 12px; font-size: 15px;">
+          <span data-hin="साइन इन करें" data-eng="Sign In">साइन इन करें</span>
+        </button>
+
+        <div style="margin-top: 18px; display: flex; justify-content: space-between; font-size: 13px;">
+          <a href="/Registration" style="color: var(--terracotta); font-weight: 700;" data-hin="नया नागरिक पंजीकरण" data-eng="New User Registration">
+            नया नागरिक पंजीकरण
+          </a>
+          <a href="/Status" style="color: var(--brown-light);" data-hin="बिना लॉगिन स्थिति देखें" data-eng="Track without login">
+            बिना लॉगिन स्थिति देखें
+          </a>
+        </div>
+      </form>
+    </div>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="main-footer">
+    <div class="footer-bottom">
+      <span>© 2026 CPGRAMS • cpgrams.sadahaq.org • All Rights Reserved</span>
+    </div>
+  </footer>
+
+  <script src="/js/cpgrams.js"></script>
+  <script>
+    let currentCaptchaSession = '';
+
+    async function loadCaptcha() {
+      try {
+        const res = await fetch('/api/captcha');
+        const data = await res.json();
+        currentCaptchaSession = data.sessionId;
+        document.getElementById('captchaSvgContainer').innerHTML = data.captchaSvg;
+      } catch (e) {
+        console.error('Captcha load failed', e);
+      }
+    }
+
+    async function handleSignin(e) {
+      e.preventDefault();
+      const alertBox = document.getElementById('signinAlert');
+      alertBox.style.display = 'none';
+
+      const username = document.getElementById('usernameInput').value.trim();
+      const password = document.getElementById('passwordInput').value.trim();
+      const captcha = document.getElementById('captchaInput').value.trim();
+
+      const btn = document.getElementById('submitBtn');
+      btn.disabled = true;
+
+      try {
+        const res = await fetch('/api/auth/signin', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            username: username,
+            password: password,
+            captcha: captcha,
+            sessionId: currentCaptchaSession
+          })
+        });
+
+        const data = await res.json();
+        if (res.ok && data.success) {
+          localStorage.setItem('cpgrams_token', data.token);
+          window.location.href = '/desk';
+        } else {
+          alertBox.innerText = data.detail || (CPGRAMS.currentLang === 'hin' ? 'अमान्य क्रेडेंशियल्स' : 'Invalid Credentials');
+          alertBox.style.display = 'block';
+          loadCaptcha();
+          document.getElementById('captchaInput').value = '';
+        }
+      } catch (err) {
+        alertBox.innerText = CPGRAMS.currentLang === 'hin' ? 'सर्वर त्रुटि। कृपया पुनः प्रयास करें।' : 'Server Error. Please try again.';
+        alertBox.style.display = 'block';
+      } finally {
+        btn.disabled = false;
+      }
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      loadCaptcha();
+    });
+  </script>
+</body>
+</html>
